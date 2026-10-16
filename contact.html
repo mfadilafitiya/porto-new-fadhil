@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kontak – M. Fadhil Aditya</title>
+<meta name="description" content="Hubungi M. Fadhil Aditya untuk kolaborasi proyek backend, microservices, atau sekadar menyapa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0e17;--bg-2:rgba(32,29,46,.62);--bg-3:rgba(15,14,23,.7);--line:rgba(255,255,255,.12);
+  --text:#f4f2fa;--muted:#a9a6b8;--accent:#c9bdff;--accent-2:#9fe8d2;--accent-3:#ffcdb8;--accent-4:#a9d4ff;
+  --grad:linear-gradient(120deg,var(--accent),var(--accent-4));
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'Manrope','Segoe UI',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0}
+body{font-family:var(--body);background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+
+/* Latar bergerak (video opsional: bg.mp4) */
+#bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
+#bg .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.42;will-change:transform}
+#bg .b1{width:46vmax;height:46vmax;left:-12vmax;top:-14vmax;background:var(--accent);animation:d1 22s ease-in-out infinite alternate}
+#bg .b2{width:40vmax;height:40vmax;right:-14vmax;top:8vmax;background:var(--accent-4);opacity:.3;animation:d2 26s ease-in-out infinite alternate}
+#bg .b3{width:36vmax;height:36vmax;left:18vmax;bottom:-18vmax;background:var(--accent-3);opacity:.26;animation:d3 30s ease-in-out infinite alternate}
+#bg .b4{width:26vmax;height:26vmax;right:12vmax;bottom:-6vmax;background:var(--accent-2);opacity:.22;animation:d1 34s ease-in-out infinite alternate-reverse}
+@keyframes d1{to{transform:translate(14vmax,10vmax) scale(1.15)}}
+@keyframes d2{to{transform:translate(-16vmax,12vmax) scale(.9)}}
+@keyframes d3{to{transform:translate(12vmax,-14vmax) scale(1.2)}}
+#bgvideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+#bgvideo.on{opacity:1}
+#bg .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,14,23,.55),rgba(15,14,23,.82));opacity:0;transition:opacity 1.2s}
+#bgvideo.on ~ .shade{opacity:1}
+#bgvideo.on ~ .blob{opacity:.12}
+
+header{position:sticky;top:0;z-index:50;padding:1rem 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem .6rem .55rem 1.25rem;
+  background:rgba(28,25,42,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:999px}
+.brand{font:700 1rem var(--display);letter-spacing:-.01em}
+.nav ul{display:flex;gap:.25rem;list-style:none;padding:0}
+.nav li a{display:block;padding:.45rem 1rem;border-radius:999px;font-size:.9rem;color:var(--muted);transition:background .2s,color .2s}
+.nav li a:hover{color:var(--text)}
+.nav li a[aria-current="page"]{background:var(--grad);color:#17142a;font-weight:600}
+
+main{padding:4rem 0 6rem;flex:1}
+.layout{display:grid;grid-template-columns:1fr 1.1fr;gap:4rem;align-items:start;animation:masuk .9s ease both}
+@keyframes masuk{from{opacity:0;transform:translateY(16px)}}
+h1{font:800 clamp(2.6rem,6vw,4.6rem)/1 var(--display);letter-spacing:-.035em;
+  background:linear-gradient(100deg,var(--text) 30%,var(--accent) 70%,var(--accent-3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p{color:var(--muted);margin-top:1.5rem;max-width:26rem}
+
+.email{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:2rem;padding:.9rem 1.1rem;border-radius:16px;background:var(--bg-2);border:1px solid var(--line);max-width:26rem;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.email span{overflow:hidden;text-overflow:ellipsis;font-weight:500;font-size:.95rem}
+.copy{flex:none;font:600 .8rem var(--body);padding:.4rem .9rem;border-radius:999px;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer;transition:background .2s}
+.copy:hover{background:rgba(201,189,255,.14)}
+
+.socials{list-style:none;padding:0;margin-top:2.5rem;max-width:26rem;border-top:1px solid var(--line)}
+.socials a{display:flex;justify-content:space-between;align-items:center;padding:1rem .25rem;border-bottom:1px solid var(--line);transition:padding .25s,color .2s}
+.socials a:hover{padding-left:.9rem;padding-right:.9rem}
+.socials a:hover b{color:var(--accent)}
+.socials b{font:700 1.05rem var(--display);transition:color .2s}
+.socials small{color:var(--muted);font-size:.85rem}
+.socials .arr{color:var(--muted);transition:transform .25s,color .2s}
+.socials a:hover .arr{transform:translate(3px,-3px);color:var(--text)}
+.where{margin-top:1.5rem;color:var(--muted);font-size:.9rem}
+
+/* Form */
+.card{padding:2rem;border-radius:26px;background:var(--bg-2);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 30px 60px -30px rgba(201,189,255,.25)}
+.card h2{font:700 1.4rem var(--display);margin-bottom:1.5rem}
+.field{margin-bottom:1.1rem}
+label{display:block;font-size:.88rem;font-weight:600;margin-bottom:.4rem}
+input,textarea{width:100%;font:400 .95rem var(--body);color:var(--text);background:var(--bg-3);border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem;transition:border-color .2s,box-shadow .2s;resize:vertical}
+input::placeholder,textarea::placeholder{color:#7a778c}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(201,189,255,.18)}
+.send{width:100%;margin-top:.5rem;padding:.9rem;border:0;border-radius:999px;font:600 .95rem var(--body);background:var(--grad);color:#17142a;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.send:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(201,189,255,.6)}
+.send:disabled{opacity:.6;cursor:wait;transform:none;box-shadow:none}
+
+/* Toast Bubble Sukses */
+#success-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(32, 29, 46, 0.95);
+  border: 1px solid var(--accent);
+  padding: 16px 20px;
+  border-radius: 18px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transform: translateY(120px);
+  opacity: 0;
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+}
+#success-toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+footer{border-top:1px solid var(--line);padding:1.75rem 0;color:var(--muted);font-size:.85rem;background:rgba(15,14,23,.35)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+
+@media (max-width:900px){.layout{grid-template-columns:1fr;gap:3rem}main{padding-top:2rem}}
+@media (max-width:480px){
+  .nav{padding-left:1rem}.nav li a{padding:.4rem .7rem;font-size:.82rem}.brand{font-size:.9rem}
+  .card{padding:1.4rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div id="bg" aria-hidden="true">
+  <video id="bgvideo" muted loop playsinline preload="auto"><source src="bg.mp4" type="video/mp4"></video>
+  <div class="shade"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+</div>
+
+<!-- BUBBLE NOTIFIKASI SUKSES -->
+<div id="success-toast">
+  <span style="font-size: 1.4rem;">✨</span>
+  <div>
+    <h4 style="font-weight: 700; font-size: 0.95rem; color: var(--accent);">Pesan Terkirim!</h4>
+    <p style="font-size: 0.8rem; color: var(--muted);">Terima kasih, pesan Anda berhasil masuk ke email saya.</p>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="nav">
+      <a href="index.html" class="brand">M. Fadhil Aditya</a>
+      <nav aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.html" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap layout">
+    <div class="intro">
+      <h1>Ayo ngobrol</h1>
+      <p>Punya tawaran kolaborasi backend, proyek microservices, atau sekadar ingin menyapa? Kirim pesan lewat form atau hubungi saya langsung.</p>
+
+      <div class="email">
+        <span id="mail">dhillditya@gmail.com</span>
+        <button class="copy" type="button" id="copy">Salin</button>
+      </div>
+
+      <ul class="socials" aria-label="Media sosial">
+        <li><a href="https://github.com/mfadilafitiya" target="_blank" rel="noopener"><span><b>GitHub</b> <small>mfadilafitiya</small></span><span class="arr" aria-hidden="true">&#8599;</span></a></li>
+        <li><a href="https://www.instagram.com/dhill28.__" target="_blank" rel="noopener"><span><b>Instagram</b> <small>dhill28.__</small></span><span class="arr" aria-hidden="true">&#8599;</span></a></li>
+        <li><a href="https://www.tiktok.com/@someone27._2?_r=1&_t=ZS-9AZWj0bQ60w" target="_blank" rel="noopener"><span><b>TikTok</b> <small>someone27._2</small></span><span class="arr" aria-hidden="true">&#8599;</span></a></li>
+      </ul>
+      <p class="where">Berbasis di Indonesia</p>
+    </div>
+
+    <div class="card">
+      <h2>Kirim pesan</h2>
+      <form action="https://formsubmit.co/ajax/dhillditya@gmail.com" method="POST" id="form">
+        <input type="hidden" name="_captcha" value="false">
+        <div class="field">
+          <label for="name">Nama</label>
+          <input id="name" type="text" name="name" placeholder="Nama Anda" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" name="email" placeholder="email@example.com" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="message">Pesan</label>
+          <textarea id="message" name="message" rows="5" placeholder="Tulis pesan Anda..." required></textarea>
+        </div>
+        <button class="send" type="submit" id="send">Kirim pesan</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Dirancang dan dibuat oleh M. Fadhil Aditya</span>
+    <span>© <span id="yr"></span> M. Fadhil Aditya</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  var v = document.getElementById('bgvideo');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ v.remove(); }
+  else {
+    v.addEventListener('canplay', function(){ v.classList.add('on'); v.play().catch(function(){}); });
+    v.addEventListener('error', function(){ v.remove(); }, true);
+  }
+
+  var btn = document.getElementById('copy');
+  btn.addEventListener('click', function(){
+    var text = document.getElementById('mail').textContent;
+    function done(){ btn.textContent = 'Tersalin'; setTimeout(function(){ btn.textContent = 'Salin'; }, 1800); }
+    if(navigator.clipboard){ navigator.clipboard.writeText(text).then(done, function(){ btn.textContent = 'Gagal'; }); }
+    else { btn.textContent = 'Gagal'; }
+  });
+
+  // AJAX Form Submit dengan Gelembung Sukses (Tanpa Pindah Halaman)
+  const form = document.getElementById('form');
+  const toast = document.getElementById('success-toast');
+  const sendBtn = document.getElementById('send');
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    sendBtn.disabled = true;
+    sendBtn.textContent = 'Mengirim...';
+
+    const formData = new FormData(form);
+
+    fetch(form.action, {
+      method: 'POST',
+      body: formData,
+      headers: {
+        'Accept': 'application/json'
+      }
+    }).then(response => {
+      if (response.ok) {
+        toast.classList.add('show');
+        form.reset();
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'Kirim pesan';
+
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 4000);
+      } else {
+        alert('Terjadi kesalahan saat mengirim pesan. Silakan coba lagi.');
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'Kirim pesan';
+      }
+    }).catch(error => {
+      alert('Gagal terhubung ke server.');
+      sendBtn.disabled = false;
+      sendBtn.textContent = 'Kirim pesan';
+    });
+  });
+})();
+</script>
+</body>
+</html>

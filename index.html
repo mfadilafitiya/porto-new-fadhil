@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M. Fadhil Aditya – Backend Developer</title>
+<meta name="description" content="Portfolio M. Fadhil Aditya: Backend Developer berfokus pada Microservices, RESTful API, Laravel, Node.js, Docker, dan Keamanan Sistem.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f0e17;
+  --bg-2:rgba(32,29,46,.62);
+  --line:rgba(255,255,255,.12);
+  --text:#f4f2fa;
+  --muted:#a9a6b8;
+  --accent:#c9bdff;      /* lavender lembut */
+  --accent-2:#9fe8d2;    /* mint lembut */
+  --accent-3:#ffcdb8;    /* peach lembut */
+  --accent-4:#a9d4ff;    /* biru langit lembut */
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'Manrope','Segoe UI',system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+
+/* ===== Latar bergerak ===== */
+#bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
+#bg .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.42;will-change:transform}
+#bg .b1{width:46vmax;height:46vmax;left:-12vmax;top:-14vmax;background:var(--accent);animation:drift1 22s ease-in-out infinite alternate}
+#bg .b2{width:40vmax;height:40vmax;right:-14vmax;top:8vmax;background:var(--accent-4);opacity:.3;animation:drift2 26s ease-in-out infinite alternate}
+#bg .b3{width:36vmax;height:36vmax;left:18vmax;bottom:-18vmax;background:var(--accent-3);opacity:.26;animation:drift3 30s ease-in-out infinite alternate}
+#bg .b4{width:26vmax;height:26vmax;right:12vmax;bottom:-6vmax;background:var(--accent-2);opacity:.22;animation:drift1 34s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(14vmax,10vmax) scale(1.15)}}
+@keyframes drift2{to{transform:translate(-16vmax,12vmax) scale(.9)}}
+@keyframes drift3{to{transform:translate(12vmax,-14vmax) scale(1.2)}}
+
+/* Video latar (opsional): taruh file bg.mp4 sejajar index.html */
+#bgvideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+#bgvideo.on{opacity:1}
+#bg .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,14,23,.55),rgba(15,14,23,.82));opacity:0;transition:opacity 1.2s}
+#bgvideo.on ~ .shade{opacity:1}
+#bgvideo.on ~ .blob{opacity:.12}
+
+/* Intro */
+#intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;text-align:center;transition:opacity .7s ease,visibility .7s ease}
+#intro.done{opacity:0;visibility:hidden}
+#intro h1{font:800 clamp(2.2rem,7vw,4rem)/1.1 var(--display);letter-spacing:-.02em;background:linear-gradient(90deg,var(--accent),var(--accent-3),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+#intro p{color:var(--muted);margin-top:.75rem;font-size:.95rem}
+#intro .bar{width:140px;height:2px;margin:1.5rem auto 0;background:var(--line);overflow:hidden;border-radius:2px}
+#intro .bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transform:translateX(-100%);animation:load 1.5s ease forwards}
+@keyframes load{to{transform:none}}
+
+/* Nav */
+header{position:sticky;top:0;z-index:50;padding:1rem 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem .6rem .55rem 1.25rem;
+  background:rgba(28,25,42,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:999px}
+.brand{font:700 1rem var(--display);letter-spacing:-.01em}
+.nav ul{display:flex;gap:.25rem;list-style:none;padding:0}
+.nav li a{display:block;padding:.45rem 1rem;border-radius:999px;font-size:.9rem;color:var(--muted);transition:background .2s,color .2s}
+.nav li a:hover{color:var(--text)}
+.nav li a[aria-current="page"]{background:linear-gradient(120deg,var(--accent),var(--accent-4));color:#17142a;font-weight:600}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center;padding:4rem 0 6rem;min-height:calc(100vh - 90px)}
+.status{display:inline-flex;align-items:center;gap:.6rem;padding:.4rem .9rem;border:1px solid var(--line);border-radius:999px;font-size:.85rem;color:var(--muted);background:rgba(255,255,255,.04)}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 0 0 rgba(159,232,210,.6);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px rgba(159,232,210,0)}100%{box-shadow:0 0 0 0 rgba(159,232,210,0)}}
+h1.title{font:800 clamp(2.8rem,7vw,5.6rem)/.98 var(--display);letter-spacing:-.035em;margin:1.5rem 0}
+h1.title span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--accent);
+  background:linear-gradient(100deg,var(--accent),var(--accent-3),var(--accent-2),var(--accent));background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;animation:flow 9s linear infinite}
+h1.title span{-webkit-text-stroke:0;color:transparent}
+@keyframes flow{to{background-position:250% 0}}
+.lead{max-width:34rem;color:var(--muted);font-size:1.05rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.75rem 0 2.25rem;list-style:none;padding:0}
+.chips li{padding:.35rem .85rem;border-radius:8px;background:var(--bg-2);border:1px solid var(--line);font-size:.85rem;font-weight:500;backdrop-filter:blur(8px);animation:bob 5s ease-in-out infinite}
+.chips li:nth-child(2){animation-delay:-1.2s}.chips li:nth-child(3){animation-delay:-2.4s}.chips li:nth-child(4){animation-delay:-3.6s}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.btns{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.6rem;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid var(--line);transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
+.btn.primary{background:linear-gradient(120deg,var(--accent),var(--accent-4));color:#17142a;border-color:transparent}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(201,189,255,.6)}
+.btn.ghost:hover{border-color:var(--accent);background:rgba(201,189,255,.1)}
+
+/* Lanyard card */
+.stage{position:relative;height:560px;display:flex;justify-content:center;user-select:none}
+.lanyard{position:absolute;top:-120px;left:50%;width:280px;margin-left:-140px;transform-origin:50% 0;will-change:transform;touch-action:pan-y}
+.strap{width:14px;height:210px;margin:0 auto;background:linear-gradient(90deg,#8a7fc4,#d9d1ff 50%,#8a7fc4);border-radius:2px 2px 0 0;position:relative}
+.strap::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 10px,rgba(255,255,255,.22) 10px 12px)}
+.clip{width:30px;height:22px;margin:-2px auto 0;background:linear-gradient(#ecebf3,#9c98ad);border-radius:4px 4px 8px 8px;position:relative;z-index:2}
+.card{margin-top:-6px;padding:1rem;border-radius:26px;cursor:grab;
+  background:linear-gradient(160deg,rgba(48,43,72,.92),rgba(22,20,34,.95));border:1px solid rgba(201,189,255,.28);
+  box-shadow:0 30px 60px -20px rgba(0,0,0,.6),0 0 60px -20px rgba(201,189,255,.35),inset 0 1px 0 rgba(255,255,255,.1)}
+.card:active{cursor:grabbing}
+.slot{width:44px;height:6px;border-radius:6px;background:#07060c;margin:0 auto .9rem;box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
+.photo{aspect-ratio:4/4.6;border-radius:16px;overflow:hidden;background:#201d2e}
+.photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(.6) sepia(.1);transition:filter .5s;pointer-events:none}
+.card:hover .photo img{filter:none}
+.card h2{font:700 1.2rem var(--display);margin-top:1rem}
+.card p{font-size:.85rem;color:var(--muted)}
+.card .meta{display:flex;justify-content:space-between;align-items:center;margin-top:.9rem;padding-top:.8rem;border-top:1px dashed var(--line);font-size:.75rem;color:var(--muted)}
+.bars{height:22px;width:84px;background:repeating-linear-gradient(90deg,var(--accent) 0 2px,transparent 2px 4px,var(--accent) 4px 5px,transparent 5px 8px,var(--accent) 8px 11px,transparent 11px 13px);opacity:.8;border-radius:2px}
+
+/* Fokus kerja */
+section{padding:5rem 0;border-top:1px solid var(--line)}
+h2.sec{font:800 clamp(2rem,4.5vw,3.2rem)/1.05 var(--display);letter-spacing:-.025em;max-width:22ch}
+.focus{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3rem}
+.focus article{padding:1.75rem;border-radius:22px;background:var(--bg-2);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:border-color .25s,transform .25s,box-shadow .25s}
+.focus article:hover{border-color:rgba(201,189,255,.5);transform:translateY(-4px);box-shadow:0 20px 40px -20px rgba(201,189,255,.35)}
+.focus .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(201,189,255,.14);color:var(--accent);margin-bottom:1.25rem}
+.focus article:nth-child(2) .ico{background:rgba(159,232,210,.14);color:var(--accent-2)}
+.focus article:nth-child(3) .ico{background:rgba(255,205,184,.14);color:var(--accent-3)}
+.focus svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.focus h3{font:700 1.25rem var(--display);margin-bottom:.4rem}
+.focus p{color:var(--muted);font-size:.95rem}
+
+/* About */
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:4rem;align-items:start}
+.about p{color:var(--muted);margin-top:1.5rem;max-width:38rem}
+blockquote{margin:2rem 0;padding-left:1.25rem;border-left:3px solid var(--accent-3);font:500 1.25rem/1.45 var(--display);max-width:30rem}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.stat{padding:1.5rem;border-radius:20px;background:var(--bg-2);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.stat:last-child{grid-column:1/-1}
+.stat b{display:block;font:800 2.8rem/1 var(--display);letter-spacing:-.03em;background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:.9rem;color:var(--muted)}
+
+footer{margin-top:auto;border-top:1px solid var(--line);padding:1.75rem 0;color:var(--muted);font-size:.85rem;background:rgba(15,14,23,.35)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+
+/* Animasi muncul */
+.rise{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.ready .rise{opacity:1;transform:none}
+.ready .rise:nth-child(2){transition-delay:.1s}.ready .rise:nth-child(3){transition-delay:.2s}.ready .rise:nth-child(4){transition-delay:.3s}.ready .rise:nth-child(5){transition-delay:.4s}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;padding-top:2rem;min-height:0}
+  .stage{height:520px}
+  .focus,.about{grid-template-columns:1fr}
+  .about{gap:2.5rem}
+}
+@media (max-width:480px){
+  .nav{padding-left:1rem}
+  .nav li a{padding:.4rem .7rem;font-size:.82rem}
+  .brand{font-size:.9rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rise{opacity:1;transform:none}
+  #intro .bar i{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="bg" aria-hidden="true">
+  <video id="bgvideo" muted loop playsinline preload="auto" poster="">
+    <source src="bg.mp4" type="video/mp4">
+  </video>
+  <div class="shade"></div>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+</div>
+
+<div id="intro" role="status" aria-live="polite">
+  <div>
+    <h1>Halo, selamat datang</h1>
+    <p>Portfolio M. Fadhil Aditya</p>
+    <div class="bar"><i></i></div>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="nav">
+      <a href="index.html" class="brand">M. Fadhil Aditya</a>
+      <nav aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero" id="home">
+    <div>
+      <p class="status rise"><i></i> Terbuka untuk pekerjaan backend</p>
+      <h1 class="title rise">Backend <span>Developer</span></h1>
+      <p class="lead rise">Saya berfokus pada pengembangan arsitektur backend, RESTful API, dan sistem microservices. Mulai dari merancang logika aplikasi dengan Laravel & Node.js, mengelola database relational, hingga kontainerisasi dengan Docker dan pengujian keamanan sistem.</p>
+      <ul class="chips rise" aria-label="Teknologi utama">
+        <li>Laravel</li><li>Node.js</li><li>Docker</li><li>MySQL & SQLite</li>
+      </ul>
+      <div class="btns rise">
+        <a href="portfolio.html" class="btn primary">Lihat proyek</a>
+        <a href="contact.html" class="btn ghost">Hubungi saya</a>
+      </div>
+    </div>
+
+    <div class="stage" aria-label="Kartu ID yang bisa digeser">
+      <div class="lanyard" id="lanyard">
+        <div class="strap"></div>
+        <div class="clip"></div>
+        <div class="card" id="card">
+          <div class="slot"></div>
+          <div class="photo">
+            <img src="profil.jpeg" alt="Foto M. Fadhil Aditya" draggable="false" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 4 4.6%22%3E%3Crect width=%224%22 height=%224.6%22 fill=%22%23201d2e%22/%3E%3Ccircle cx=%222%22 cy=%221.9%22 r=%22.7%22 fill=%22%23463f6b%22/%3E%3Cpath d=%22M.6 4.6a1.4 1.4 0 0 1 2.8 0z%22 fill=%22%23463f6b%22/%3E%3C/svg%3E'">
+          </div>
+          <h2>M. Fadhil Aditya</h2>
+          <p>Backend & Software Development Student</p>
+          <div class="meta"><span>Backend</span><div class="bars" aria-hidden="true"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="fokus">
+    <div class="wrap">
+      <h2 class="sec">Yang biasa saya kerjakan</h2>
+      <div class="focus">
+        <article>
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg></div>
+          <h3>Backend & Microservices</h3>
+          <p>Membangun layanan backend terpisah menggunakan Laravel dan Node.js, mengelola custom exceptions, REST API, serta deployment dengan Docker.</p>
+        </article>
+        <article>
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
+          <h3>Database & System Security</h3>
+          <p>Merancang database MySQL/SQLite, pengujian kerentanan SQL Injection, enkripsi data, dan kontrol akses berkeamanan tinggi (RBAC).</p>
+        </article>
+        <article>
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 13h3v3H3zM7 13h3v3H7zM11 13h3v3h-3zM7 9h3v3H7zM11 9h3v3h-3zM11 5h3v3h-3z"/><path d="M2 18c3 3 9 3 14 0 3-1.5 5-3 6-6-2 0-3 .5-4 1.5"/></svg></div>
+          <h3>Mobile & Integration</h3>
+          <p>Mengintegrasikan layanan backend dengan aplikasi mobile lintas platform menggunakan Flutter dan Dart untuk pengalaman pengguna yang mulus.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2 class="sec">Pengembang backend yang fokus pada struktur dan keamanan</h2>
+        <p>Saya adalah mahasiswa D3 Sistem Informasi yang berfokus mendalami arsitektur backend, pemrograman microservices, dan audit keamanan sistem. Melalui berbagai proyek nyata seperti pengelolaan database, autentikasi aman, dan kontainerisasi Docker, saya terus mengasah kemampuan untuk membangun sistem yang andal dan terstruktur.</p>
+        <blockquote>"Building resilient backends, securing data, and scaling clean architectures."</blockquote>
+        <div class="btns">
+          <a href="cv-fadhil.pdf" target="_blank" rel="noopener" class="btn primary">Unduh CV</a>
+          <a href="portfolio.html" class="btn ghost">Lihat semua proyek</a>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b data-count="3" data-suffix="+">3+</b><span>Proyek</span></div>
+        <div class="stat"><b data-count="1">1</b><span>Sertifikat AWS</span></div>
+        <div class="stat"><b data-count="100" data-suffix="%">100%</b><span>Komitmen & Integritas Kode</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Dirancang dan dibuat oleh M. Fadhil Aditya</span>
+    <span>© <span id="yr"></span></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var intro = document.getElementById('intro');
+  var seen = false;
+  try { seen = !!sessionStorage.getItem('hasSeenWelcome'); } catch(e){}
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  var vid = document.getElementById('bgvideo');
+  if(vid && !reduce){
+    vid.addEventListener('canplay', function(){ vid.classList.add('on'); vid.play().catch(function(){}); });
+    vid.addEventListener('error', function(){ vid.remove(); }, true);
+  } else if(vid){ vid.remove(); }
+
+  var el = document.getElementById('lanyard');
+  var card = document.getElementById('card');
+  var a = 0, av = 0, y = -420, yv = 0, drag = false, running = false, lastA = 0;
+
+  function frame(){
+    if(!drag){
+      av += -a * 0.018 - av * 0.035;
+      a += av;
+    }
+    yv += -y * 0.045 - yv * 0.12;
+    y += yv;
+    el.style.transform = 'translateY(' + y.toFixed(1) + 'px) rotate(' + a.toFixed(4) + 'rad)';
+    var idle = !drag && Math.abs(av) < 0.0002 && Math.abs(a) < 0.0005 && Math.abs(yv) < 0.05 && Math.abs(y) < 0.3;
+    if(idle){ a = 0; y = 0; el.style.transform = 'none'; running = false; return; }
+    requestAnimationFrame(frame);
+  }
+  function kick(){ if(!running){ running = true; requestAnimationFrame(frame); } }
+
+  card.addEventListener('pointerdown', function(e){
+    drag = true; card.setPointerCapture(e.pointerId); kick();
+  });
+  card.addEventListener('pointermove', function(e){
+    if(!drag) return;
+    var r = el.getBoundingClientRect();
+    var px = r.left + r.width / 2, dx = e.clientX - px;
+    lastA = a;
+    a = Math.max(-0.6, Math.min(0.6, Math.atan2(dx, 360)));
+  });
+  function release(){ if(!drag) return; drag = false; av = (a - lastA) * 0.8; kick(); }
+  card.addEventListener('pointerup', release);
+  card.addEventListener('pointercancel', release);
+
+  function countUp(){
+    if(reduce || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(!en.isIntersecting) return;
+        io.unobserve(en.target);
+        var b = en.target, end = +b.dataset.count, suf = b.dataset.suffix || '', t0 = null;
+        (function step(t){
+          if(!t0) t0 = t;
+          var p = Math.min((t - t0) / 1400, 1), e = 1 - Math.pow(1 - p, 3);
+          b.textContent = Math.round(end * e) + suf;
+          if(p < 1) requestAnimationFrame(step);
+        })(performance.now());
+      });
+    }, {threshold:.6});
+    document.querySelectorAll('[data-count]').forEach(function(b){ io.observe(b); });
+  }
+
+  function start(){
+    document.body.classList.add('ready');
+    countUp();
+    if(reduce){ y = 0; a = 0; el.style.transform = 'none'; return; }
+    a = -0.28; kick();
+  }
+
+  if(reduce){ el.style.transform = 'none'; y = 0; }
+
+  function reveal(){
+    intro.classList.add('done');
+    setTimeout(start, 250);
+  }
+  if(seen || reduce){
+    intro.style.display = 'none';
+    if(reduce){ document.body.classList.add('ready'); } else { y = -420; start(); }
+  } else {
+    el.style.transform = 'translateY(-420px)';
+    window.addEventListener('load', function(){
+      setTimeout(function(){
+        reveal();
+        try { sessionStorage.setItem('hasSeenWelcome','1'); } catch(e){}
+      }, 1700);
+    });
+  }
+})();
+</script>
+</body>
+</html>
