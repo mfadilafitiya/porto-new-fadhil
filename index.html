@@ -15,10 +15,10 @@
   --line:rgba(255,255,255,.12);
   --text:#f4f2fa;
   --muted:#a9a6b8;
-  --accent:#c9bdff;      /* lavender lembut */
-  --accent-2:#9fe8d2;    /* mint lembut */
-  --accent-3:#ffcdb8;    /* peach lembut */
-  --accent-4:#a9d4ff;    /* biru langit lembut */
+  --accent:#c9bdff;
+  --accent-2:#9fe8d2;
+  --accent-3:#ffcdb8;
+  --accent-4:#a9d4ff;
   --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
   --body:'Manrope','Segoe UI',system-ui,sans-serif;
 }
@@ -27,7 +27,7 @@ html{scroll-behavior:smooth}
 body{font-family:var(--body);background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
-.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.wrap{width:min(1120px, 100% - 2.5rem);margin-inline:auto}
 
 /* ===== Latar bergerak ===== */
 #bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
@@ -40,7 +40,6 @@ a{color:inherit;text-decoration:none}
 @keyframes drift2{to{transform:translate(-16vmax,12vmax) scale(.9)}}
 @keyframes drift3{to{transform:translate(12vmax,-14vmax) scale(1.2)}}
 
-/* Video latar (opsional): taruh file bg.mp4 sejajar index.html */
 #bgvideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
 #bgvideo.on{opacity:1}
 #bg .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,14,23,.55),rgba(15,14,23,.82));opacity:0;transition:opacity 1.2s}
@@ -67,31 +66,31 @@ header{position:sticky;top:0;z-index:50;padding:1rem 0}
 .nav li a[aria-current="page"]{background:linear-gradient(120deg,var(--accent),var(--accent-4));color:#17142a;font-weight:600}
 
 /* Hero */
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center;padding:4rem 0 6rem;min-height:calc(100vh - 90px)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center;padding:3rem 0 5rem;min-height:calc(100vh - 90px)}
 .status{display:inline-flex;align-items:center;gap:.6rem;padding:.4rem .9rem;border:1px solid var(--line);border-radius:999px;font-size:.85rem;color:var(--muted);background:rgba(255,255,255,.04)}
 .status i{width:8px;height:8px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 0 0 rgba(159,232,210,.6);animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 9px rgba(159,232,210,0)}100%{box-shadow:0 0 0 0 rgba(159,232,210,0)}}
-h1.title{font:800 clamp(2.8rem,7vw,5.6rem)/.98 var(--display);letter-spacing:-.035em;margin:1.5rem 0}
+h1.title{font:800 clamp(2.8rem,7vw,5.6rem)/.98 var(--display);letter-spacing:-.035em;margin:1.25rem 0}
 h1.title span{display:block;color:transparent;-webkit-text-stroke:1.5px var(--accent);
   background:linear-gradient(100deg,var(--accent),var(--accent-3),var(--accent-2),var(--accent));background-size:250% 100%;
   -webkit-background-clip:text;background-clip:text;animation:flow 9s linear infinite}
 h1.title span{-webkit-text-stroke:0;color:transparent}
 @keyframes flow{to{background-position:250% 0}}
 .lead{max-width:34rem;color:var(--muted);font-size:1.05rem}
-.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.75rem 0 2.25rem;list-style:none;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0 2rem;list-style:none;padding:0}
 .chips li{padding:.35rem .85rem;border-radius:8px;background:var(--bg-2);border:1px solid var(--line);font-size:.85rem;font-weight:500;backdrop-filter:blur(8px);animation:bob 5s ease-in-out infinite}
 .chips li:nth-child(2){animation-delay:-1.2s}.chips li:nth-child(3){animation-delay:-2.4s}.chips li:nth-child(4){animation-delay:-3.6s}
 @keyframes bob{50%{transform:translateY(-4px)}}
 .btns{display:flex;flex-wrap:wrap;gap:.75rem}
-.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.6rem;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid var(--line);transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.85rem 1.6rem;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid var(--line);transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
 .btn.primary{background:linear-gradient(120deg,var(--accent),var(--accent-4));color:#17142a;border-color:transparent}
 .btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(201,189,255,.6)}
 .btn.ghost:hover{border-color:var(--accent);background:rgba(201,189,255,.1)}
 
-/* Lanyard card */
-.stage{position:relative;height:560px;display:flex;justify-content:center;user-select:none}
-.lanyard{position:absolute;top:-120px;left:50%;width:280px;margin-left:-140px;transform-origin:50% 0;will-change:transform;touch-action:pan-y}
-.strap{width:14px;height:210px;margin:0 auto;background:linear-gradient(90deg,#8a7fc4,#d9d1ff 50%,#8a7fc4);border-radius:2px 2px 0 0;position:relative}
+/* Lanyard Card (Desktop) */
+.stage{position:relative;height:520px;display:flex;justify-content:center;user-select:none}
+.lanyard{position:absolute;top:-100px;left:50%;width:280px;margin-left:-140px;transform-origin:50% 0;will-change:transform;touch-action:pan-y;z-index:10}
+.strap{width:14px;height:180px;margin:0 auto;background:linear-gradient(90deg,#8a7fc4,#d9d1ff 50%,#8a7fc4);border-radius:2px 2px 0 0;position:relative}
 .strap::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 10px,rgba(255,255,255,.22) 10px 12px)}
 .clip{width:30px;height:22px;margin:-2px auto 0;background:linear-gradient(#ecebf3,#9c98ad);border-radius:4px 4px 8px 8px;position:relative;z-index:2}
 .card{margin-top:-6px;padding:1rem;border-radius:26px;cursor:grab;
@@ -108,9 +107,9 @@ h1.title span{-webkit-text-stroke:0;color:transparent}
 .bars{height:22px;width:84px;background:repeating-linear-gradient(90deg,var(--accent) 0 2px,transparent 2px 4px,var(--accent) 4px 5px,transparent 5px 8px,var(--accent) 8px 11px,transparent 11px 13px);opacity:.8;border-radius:2px}
 
 /* Fokus kerja */
-section{padding:5rem 0;border-top:1px solid var(--line)}
+section{padding:4rem 0;border-top:1px solid var(--line)}
 h2.sec{font:800 clamp(2rem,4.5vw,3.2rem)/1.05 var(--display);letter-spacing:-.025em;max-width:22ch}
-.focus{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3rem}
+.focus{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem}
 .focus article{padding:1.75rem;border-radius:22px;background:var(--bg-2);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:border-color .25s,transform .25s,box-shadow .25s}
 .focus article:hover{border-color:rgba(201,189,255,.5);transform:translateY(-4px);box-shadow:0 20px 40px -20px rgba(201,189,255,.35)}
 .focus .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(201,189,255,.14);color:var(--accent);margin-bottom:1.25rem}
@@ -138,17 +137,86 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem
 .ready .rise{opacity:1;transform:none}
 .ready .rise:nth-child(2){transition-delay:.1s}.ready .rise:nth-child(3){transition-delay:.2s}.ready .rise:nth-child(4){transition-delay:.3s}.ready .rise:nth-child(5){transition-delay:.4s}
 
-@media (max-width:900px){
-  .hero{grid-template-columns:1fr;padding-top:2rem;min-height:0}
-  .stage{height:520px}
-  .focus,.about{grid-template-columns:1fr}
+/* ===== HP: FOTO DIAM TANPA TALI DALAM FRAME ===== */
+@media (max-width: 900px){
+  .hero{
+    grid-template-columns: 1fr;
+    padding-top: 1.5rem;
+    padding-bottom: 2rem;
+    gap: 2.5rem;
+    min-height: auto;
+  }
+
+  .stage {
+    height: auto !important;
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+  }
+  
+  /* Sembunyikan Tali & Clip di HP */
+  .strap, .clip {
+    display: none !important;
+  }
+
+  /* Kartu ID menjadi frame foto diam tanpa efek drag */
+  .lanyard{
+    position: static !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 280px !important;
+    margin: 0 auto !important;
+  }
+  
+  .card {
+    margin-top: 0 !important;
+    cursor: default !important;
+  }
+
+  .focus, .about{grid-template-columns:1fr}
   .about{gap:2.5rem}
 }
-@media (max-width:480px){
-  .nav{padding-left:1rem}
-  .nav li a{padding:.4rem .7rem;font-size:.82rem}
-  .brand{font-size:.9rem}
+
+@media (max-width: 768px){
+  .wrap{
+    width: min(100% - 1.5rem, 100%);
+    padding-inline: .75rem;
+  }
+  
+  h1.title{
+    font-size: 2.3rem !important;
+    margin: 1rem 0;
+  }
+  
+  .lead {
+    font-size: .95rem;
+  }
+
+  .btns{
+    flex-direction: row;
+    gap: .5rem;
+  }
+  
+  .btn{
+    flex: 1;
+    padding: .75rem 1rem;
+    font-size: .85rem;
+  }
+  
+  .nav{
+    padding: .35rem .5rem .35rem .8rem;
+  }
+  
+  .nav li a{
+    padding: .35rem .6rem;
+    font-size: .78rem;
+  }
+  
+  .brand{
+    font-size: .85rem;
+  }
 }
+
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   .rise{opacity:1;transform:none}
@@ -204,7 +272,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem
       </div>
     </div>
 
-    <div class="stage" aria-label="Kartu ID yang bisa digeser">
+    <!-- Frame Foto Diam di HP / Kartu Interaktif Bergoyang di Desktop -->
+    <div class="stage" aria-label="Kartu Profil">
       <div class="lanyard" id="lanyard">
         <div class="strap"></div>
         <div class="clip"></div>
@@ -289,33 +358,41 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem
   var card = document.getElementById('card');
   var a = 0, av = 0, y = -420, yv = 0, drag = false, running = false, lastA = 0;
 
+  function checkMobile(){
+    return window.innerWidth <= 900;
+  }
+
   function frame(){
+    if(checkMobile()) return;
     if(!drag){
       av += -a * 0.018 - av * 0.035;
       a += av;
     }
     yv += -y * 0.045 - yv * 0.12;
     y += yv;
-    el.style.transform = 'translateY(' + y.toFixed(1) + 'px) rotate(' + a.toFixed(4) + 'rad)';
+    if(el) el.style.transform = 'translateY(' + y.toFixed(1) + 'px) rotate(' + a.toFixed(4) + 'rad)';
     var idle = !drag && Math.abs(av) < 0.0002 && Math.abs(a) < 0.0005 && Math.abs(yv) < 0.05 && Math.abs(y) < 0.3;
-    if(idle){ a = 0; y = 0; el.style.transform = 'none'; running = false; return; }
+    if(idle){ a = 0; y = 0; if(el) el.style.transform = 'none'; running = false; return; }
     requestAnimationFrame(frame);
   }
-  function kick(){ if(!running){ running = true; requestAnimationFrame(frame); } }
+  function kick(){ if(!running && !checkMobile()){ running = true; requestAnimationFrame(frame); } }
 
-  card.addEventListener('pointerdown', function(e){
-    drag = true; card.setPointerCapture(e.pointerId); kick();
-  });
-  card.addEventListener('pointermove', function(e){
-    if(!drag) return;
-    var r = el.getBoundingClientRect();
-    var px = r.left + r.width / 2, dx = e.clientX - px;
-    lastA = a;
-    a = Math.max(-0.6, Math.min(0.6, Math.atan2(dx, 360)));
-  });
-  function release(){ if(!drag) return; drag = false; av = (a - lastA) * 0.8; kick(); }
-  card.addEventListener('pointerup', release);
-  card.addEventListener('pointercancel', release);
+  if(card){
+    card.addEventListener('pointerdown', function(e){
+      if(checkMobile()) return;
+      drag = true; card.setPointerCapture(e.pointerId); kick();
+    });
+    card.addEventListener('pointermove', function(e){
+      if(!drag || checkMobile()) return;
+      var r = el.getBoundingClientRect();
+      var px = r.left + r.width / 2, dx = e.clientX - px;
+      lastA = a;
+      a = Math.max(-0.6, Math.min(0.6, Math.atan2(dx, 360)));
+    });
+    function release(){ if(!drag) return; drag = false; av = (a - lastA) * 0.8; kick(); }
+    card.addEventListener('pointerup', release);
+    card.addEventListener('pointercancel', release);
+  }
 
   function countUp(){
     if(reduce || !('IntersectionObserver' in window)) return;
@@ -338,11 +415,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem
   function start(){
     document.body.classList.add('ready');
     countUp();
-    if(reduce){ y = 0; a = 0; el.style.transform = 'none'; return; }
+    if(reduce || checkMobile()){ if(el) el.style.transform = 'none'; y = 0; return; }
     a = -0.28; kick();
   }
 
-  if(reduce){ el.style.transform = 'none'; y = 0; }
+  if(reduce || checkMobile()){ if(el) el.style.transform = 'none'; y = 0; }
 
   function reveal(){
     intro.classList.add('done');
@@ -352,7 +429,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem
     intro.style.display = 'none';
     if(reduce){ document.body.classList.add('ready'); } else { y = -420; start(); }
   } else {
-    el.style.transform = 'translateY(-420px)';
+    if(el && !checkMobile()) el.style.transform = 'translateY(-420px)';
     window.addEventListener('load', function(){
       setTimeout(function(){
         reveal();
