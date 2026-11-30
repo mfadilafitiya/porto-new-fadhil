@@ -3,159 +3,340 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kontak – M. Fadhil Aditya</title>
-<meta name="description" content="Hubungi M. Fadhil Aditya untuk kolaborasi proyek backend, microservices, atau sekadar menyapa.">
+<title>Kontak – M. Fadhil Aditya | Fullstack Developer</title>
+<meta name="description" content="Hubungi M. Fadhil Aditya untuk kolaborasi proyek web fullstack, frontend modern, arsitektur microservices, atau konsultasi teknologi.">
+<link rel="icon" type="image/jpeg" href="logo.jpg">
+<link rel="apple-touch-icon" href="logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0f0e17;--bg-2:rgba(32,29,46,.62);--bg-3:rgba(15,14,23,.7);--line:rgba(255,255,255,.12);
+  --bg:#0f0e17;--bg-2:rgba(32,29,46,.65);--bg-3:rgba(18,16,28,.8);--bg-card:rgba(26,23,38,.82);
+  --line:rgba(255,255,255,.12);
   --text:#f4f2fa;--muted:#a9a6b8;--accent:#c9bdff;--accent-2:#9fe8d2;--accent-3:#ffcdb8;--accent-4:#a9d4ff;
   --grad:linear-gradient(120deg,var(--accent),var(--accent-4));
   --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
   --body:'Manrope','Segoe UI',system-ui,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
 body{font-family:var(--body);background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden;min-height:100vh;display:flex;flex-direction:column}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
 .wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
 
-/* Latar bergerak (video opsional: bg.mp4) */
+/* Latar bergerak & Canvas Partikel */
 #bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}
-#bg .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.42;will-change:transform}
+#bg .blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.38;will-change:transform}
 #bg .b1{width:46vmax;height:46vmax;left:-12vmax;top:-14vmax;background:var(--accent);animation:d1 22s ease-in-out infinite alternate}
-#bg .b2{width:40vmax;height:40vmax;right:-14vmax;top:8vmax;background:var(--accent-4);opacity:.3;animation:d2 26s ease-in-out infinite alternate}
-#bg .b3{width:36vmax;height:36vmax;left:18vmax;bottom:-18vmax;background:var(--accent-3);opacity:.26;animation:d3 30s ease-in-out infinite alternate}
-#bg .b4{width:26vmax;height:26vmax;right:12vmax;bottom:-6vmax;background:var(--accent-2);opacity:.22;animation:d1 34s ease-in-out infinite alternate-reverse}
+#bg .b2{width:40vmax;height:40vmax;right:-14vmax;top:8vmax;background:var(--accent-4);opacity:.28;animation:d2 26s ease-in-out infinite alternate}
+#bg .b3{width:36vmax;height:36vmax;left:18vmax;bottom:-18vmax;background:var(--accent-3);opacity:.24;animation:d3 30s ease-in-out infinite alternate}
+#bg .b4{width:26vmax;height:26vmax;right:12vmax;bottom:-6vmax;background:var(--accent-2);opacity:.2;animation:d1 34s ease-in-out infinite alternate-reverse}
 @keyframes d1{to{transform:translate(14vmax,10vmax) scale(1.15)}}
 @keyframes d2{to{transform:translate(-16vmax,12vmax) scale(.9)}}
 @keyframes d3{to{transform:translate(12vmax,-14vmax) scale(1.2)}}
-#bgvideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
-#bgvideo.on{opacity:1}
-#bg .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,14,23,.55),rgba(15,14,23,.82));opacity:0;transition:opacity 1.2s}
-#bgvideo.on ~ .shade{opacity:1}
-#bgvideo.on ~ .blob{opacity:.12}
 
+#bgcanvas{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+#bgvideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}
+#bgvideo.on{opacity:0.35}
+#bg .shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 20%, rgba(15,14,23,.4) 0%, rgba(15,14,23,.92) 80%);z-index:2}
+
+/* Header & Nav */
 header{position:sticky;top:0;z-index:50;padding:1rem 0}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.55rem .6rem .55rem 1.25rem;
-  background:rgba(28,25,42,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:999px}
-.brand{font:700 1rem var(--display);letter-spacing:-.01em}
+  background:rgba(28,25,42,.65);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:999px;box-shadow:0 8px 32px rgba(0,0,0,.35)}
+.brand{font:700 1rem var(--display);letter-spacing:-.01em;display:flex;align-items:center;gap:.65rem}
+.brand-logo{width:28px;height:28px;border-radius:8px;object-fit:cover;border:1px solid var(--line);box-shadow:0 0 12px rgba(201,189,255,.3);transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s}
+.brand:hover .brand-logo{transform:scale(1.15) rotate(-4deg);box-shadow:0 0 18px rgba(201,189,255,.7)}
 .nav ul{display:flex;gap:.25rem;list-style:none;padding:0}
-.nav li a{display:block;padding:.45rem 1rem;border-radius:999px;font-size:.9rem;color:var(--muted);transition:background .2s,color .2s}
-.nav li a:hover{color:var(--text)}
-.nav li a[aria-current="page"]{background:var(--grad);color:#17142a;font-weight:600}
+.nav li a{display:block;padding:.45rem 1.05rem;border-radius:999px;font-size:.9rem;color:var(--muted);transition:background .2s,color .2s,transform .2s}
+.nav li a:hover{color:var(--text);transform:translateY(-1px)}
+.nav li a[aria-current="page"]{background:var(--grad);color:#17142a;font-weight:700;box-shadow:0 4px 15px -3px rgba(201,189,255,.5)}
 
-main{padding:4rem 0 6rem;flex:1}
-.layout{display:grid;grid-template-columns:1fr 1.1fr;gap:4rem;align-items:start;animation:masuk .9s ease both}
+main{padding:3.5rem 0 6rem;flex:1}
+.layout{display:grid;grid-template-columns:1fr 1.15fr;gap:4.5rem;align-items:start;animation:masuk .9s ease both}
 @keyframes masuk{from{opacity:0;transform:translateY(16px)}}
 h1{font:800 clamp(2.6rem,6vw,4.6rem)/1 var(--display);letter-spacing:-.035em;
   background:linear-gradient(100deg,var(--text) 30%,var(--accent) 70%,var(--accent-3));-webkit-background-clip:text;background-clip:text;color:transparent}
-.intro p{color:var(--muted);margin-top:1.5rem;max-width:26rem}
+.intro p{color:var(--muted);margin-top:1.5rem;max-width:28rem;font-size:1.02rem;line-height:1.7}
 
-.email{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:2rem;padding:.9rem 1.1rem;border-radius:16px;background:var(--bg-2);border:1px solid var(--line);max-width:26rem;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.email span{overflow:hidden;text-overflow:ellipsis;font-weight:500;font-size:.95rem}
-.copy{flex:none;font:600 .8rem var(--body);padding:.4rem .9rem;border-radius:999px;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer;transition:background .2s}
-.copy:hover{background:rgba(201,189,255,.14)}
+/* Email Card */
+.email{
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  margin-top:2.2rem;padding:1rem 1.25rem;border-radius:18px;background:var(--bg-card);border:1px solid var(--line);
+  max-width:28rem;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  transition:border-color .25s,box-shadow .25s,transform .25s;overflow:hidden;
+}
+.email .spotlight{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(280px circle at var(--mx, -500px) var(--my, -500px), rgba(201,189,255,.16), transparent 60%);opacity:0;transition:opacity .3s}
+.email:hover .spotlight{opacity:1}
+.email:hover{border-color:rgba(201,189,255,.5);box-shadow:0 12px 30px -10px rgba(201,189,255,.3);transform:translateY(-2px)}
+.email-content{display:flex;align-items:center;gap:.75rem}
+.email-content svg{width:20px;height:20px;color:var(--accent)}
+.email span{overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:.95rem;color:var(--text)}
+.copy{
+  flex:none;font:600 .82rem var(--body);padding:.45rem 1rem;border-radius:999px;
+  border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);cursor:pointer;
+  transition:background .2s,border-color .2s,color .2s,transform .2s;
+}
+.copy:hover{background:rgba(201,189,255,.2);border-color:var(--accent);color:var(--accent);transform:scale(1.04)}
 
-.socials{list-style:none;padding:0;margin-top:2.5rem;max-width:26rem;border-top:1px solid var(--line)}
-.socials a{display:flex;justify-content:space-between;align-items:center;padding:1rem .25rem;border-bottom:1px solid var(--line);transition:padding .25s,color .2s}
-.socials a:hover{padding-left:.9rem;padding-right:.9rem}
+/* Socials List */
+.socials{list-style:none;padding:0;margin-top:2.75rem;max-width:28rem;border-top:1px solid var(--line)}
+.socials a{display:flex;justify-content:space-between;align-items:center;padding:1.1rem .35rem;border-bottom:1px solid var(--line);transition:padding .25s,color .2s,background .2s}
+.socials a:hover{padding-left:1rem;padding-right:1rem;background:rgba(201,189,255,.04);border-radius:12px}
 .socials a:hover b{color:var(--accent)}
-.socials b{font:700 1.05rem var(--display);transition:color .2s}
-.socials small{color:var(--muted);font-size:.85rem}
-.socials .arr{color:var(--muted);transition:transform .25s,color .2s}
-.socials a:hover .arr{transform:translate(3px,-3px);color:var(--text)}
-.where{margin-top:1.5rem;color:var(--muted);font-size:.9rem}
+.socials b{font:700 1.1rem var(--display);transition:color .2s;color:var(--text)}
+.socials small{color:var(--muted);font-size:.88rem;margin-left:.5rem}
+.socials .arr{color:var(--muted);transition:transform .25s,color .2s;font-size:1.1rem}
+.socials a:hover .arr{transform:translate(4px,-4px);color:var(--accent)}
+.where{margin-top:1.75rem;color:var(--muted);font-size:.9rem;display:flex;align-items:center;gap:.5rem}
+.where::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 8px var(--accent-2)}
 
-/* Form */
-.card{padding:2rem;border-radius:26px;background:var(--bg-2);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 30px 60px -30px rgba(201,189,255,.25)}
-.card h2{font:700 1.4rem var(--display);margin-bottom:1.5rem}
-.field{margin-bottom:1.1rem}
-label{display:block;font-size:.88rem;font-weight:600;margin-bottom:.4rem}
-input,textarea{width:100%;font:400 .95rem var(--body);color:var(--text);background:var(--bg-3);border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem;transition:border-color .2s,box-shadow .2s;resize:vertical}
+/* Form Card (3D Tilt & Spotlight) */
+.card{
+  position:relative;padding:2.25rem;border-radius:28px;background:var(--bg-card);border:1px solid var(--line);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.6),0 0 50px -20px rgba(201,189,255,.25);
+  transition:border-color .3s,transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s;overflow:hidden;
+}
+.card .spotlight{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(450px circle at var(--mx, -500px) var(--my, -500px), rgba(201,189,255,.16), transparent 60%);opacity:0;transition:opacity .3s}
+.card:hover .spotlight{opacity:1}
+.card:hover{border-color:rgba(201,189,255,.5);box-shadow:0 35px 70px -30px rgba(201,189,255,.35)}
+.card h2{font:700 1.5rem var(--display);margin-bottom:1.5rem;color:var(--text)}
+.field{margin-bottom:1.25rem}
+label{display:block;font-size:.9rem;font-weight:600;margin-bottom:.45rem;color:var(--text)}
+input,textarea{
+  width:100%;font:400 1rem var(--body);color:var(--text);background:var(--bg-3);
+  border:1px solid var(--line);border-radius:14px;padding:.9rem 1.1rem;
+  transition:border-color .25s,box-shadow .25s,background .25s;resize:vertical;
+}
 input::placeholder,textarea::placeholder{color:#7a778c}
-input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(201,189,255,.18)}
-.send{width:100%;margin-top:.5rem;padding:.9rem;border:0;border-radius:999px;font:600 .95rem var(--body);background:var(--grad);color:#17142a;cursor:pointer;transition:transform .2s,box-shadow .2s}
-.send:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(201,189,255,.6)}
-.send:disabled{opacity:.6;cursor:wait;transform:none;box-shadow:none}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);background:rgba(26,23,38,.95);box-shadow:0 0 0 4px rgba(201,189,255,.2)}
+.send{
+  position:relative;width:100%;margin-top:.75rem;padding:.95rem;border:0;border-radius:999px;
+  font:700 .98rem var(--body);background:var(--grad);color:#17142a;cursor:pointer;
+  transition:transform .25s,box-shadow .25s;overflow:hidden;
+}
+.send:hover{transform:translateY(-2px);box-shadow:0 12px 32px -8px rgba(201,189,255,.7)}
+.send:disabled{opacity:.65;cursor:wait;transform:none;box-shadow:none}
 
-/* Toast Bubble Sukses */
-#success-toast {
+/* Toast Bubble Sukses & Error */
+#toast-bubble {
   position: fixed;
-  bottom: 24px;
-  right: 24px;
+  bottom: 28px;
+  right: 28px;
   z-index: 100;
   display: flex;
   align-items: center;
-  gap: 12px;
-  background: rgba(32, 29, 46, 0.95);
+  gap: 14px;
+  background: rgba(32, 29, 46, 0.96);
   border: 1px solid var(--accent);
-  padding: 16px 20px;
-  border-radius: 18px;
-  box-shadow: 0 20px 40px rgba(0,0,0,0.5);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  transform: translateY(120px);
+  padding: 16px 22px;
+  border-radius: 20px;
+  box-shadow: 0 24px 50px rgba(0,0,0,0.6), 0 0 30px rgba(201,189,255,0.3);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transform: translateY(120px) scale(0.95);
   opacity: 0;
+  pointer-events: none;
   transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
 }
-#success-toast.show {
-  transform: translateY(0);
+#toast-bubble.show {
+  transform: translateY(0) scale(1);
   opacity: 1;
+  pointer-events: auto;
+}
+#toast-bubble.error {
+  border-color: #ff7b72;
 }
 
-footer{border-top:1px solid var(--line);padding:1.75rem 0;color:var(--muted);font-size:.85rem;background:rgba(15,14,23,.35)}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
-
-/* ===== PENYESUAIAN RESPONSIF UNTUK HP ===== */
-@media (max-width:900px){
-  .layout{grid-template-columns:1fr;gap:2.5rem}
-  main{padding-top:2rem}
+/* Back to Top Floating Button */
+#back-top{
+  position:fixed;bottom:2rem;right:2rem;z-index:45;width:44px;height:44px;border-radius:50%;
+  background:rgba(28,25,42,.85);border:1px solid var(--line);color:var(--text);
+  display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(12px);
+  box-shadow:0 10px 25px rgba(0,0,0,.5);opacity:0;visibility:hidden;
+  transform:translateY(16px);transition:all .3s cubic-bezier(.2,.8,.2,1);
 }
-@media (max-width:480px){
-  .wrap{width:min(100% - 1.5rem, 100%);padding-inline:.75rem}
-  .nav{padding-left:1rem}
-  .nav li a{padding:.4rem .7rem;font-size:.82rem}
-  .brand{font-size:.9rem}
-  .card{padding:1.4rem}
-  .email{padding:.75rem .9rem}
-  .email span{font-size:.85rem}
-  .copy{padding:.35rem .75rem;font-size:.75rem}
-  
-  /* Posisikan toast notification di tengah bawah pada layar HP */
-  #success-toast {
-    left: 16px;
-    right: 16px;
-    bottom: 16px;
-    padding: 12px 16px;
+#back-top.show{opacity:1;visibility:visible;transform:none}
+#back-top:hover{border-color:var(--accent);background:var(--accent);color:#17142a;transform:translateY(-3px)}
+
+footer{margin-top:auto;border-top:1px solid var(--line);padding:2rem 0;color:var(--muted);font-size:.88rem;background:rgba(15,14,23,.55);backdrop-filter:blur(10px)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+
+/* ========================================================
+   RESPONSIVE DESIGN (PC, LAPTOP, TABLET, MOBILE HP)
+   ======================================================== */
+
+/* 1. Large Displays & Desktop PC (>= 1200px) */
+@media (min-width: 1200px){
+  .wrap{ width: min(1140px, 100% - 3rem); }
+}
+
+/* 2. Laptops & Small Desktops (901px - 1199px) */
+@media (max-width: 1199px) and (min-width: 901px){
+  .wrap{ width: min(1000px, 100% - 2.5rem); }
+  .layout{ gap: 3rem; }
+}
+
+/* 3. Tablets Landscape & Portrait (769px - 900px) */
+@media (max-width: 900px){
+  .layout{
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    max-width: 600px;
+    margin-inline: auto;
+  }
+  main{ padding-top: 2.5rem; }
+}
+
+/* 4. Tablets Portrait & Mobile (<= 768px) */
+@media (max-width: 768px){
+  .wrap{
+    width: min(100% - 2rem, 100%);
+    padding-inline: 1rem;
+  }
+  header{ padding: 0.75rem 0; }
+  .nav{
+    padding: 0.4rem 0.6rem 0.4rem 1rem;
+  }
+  .nav li a{
+    padding: 0.4rem 0.8rem;
+    font-size: 0.84rem;
+  }
+  h1{
+    font-size: clamp(2.2rem, 6.5vw, 3.2rem) !important;
   }
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* 5. Mobile HP (Standard & Compact Phones: <= 480px) */
+@media (max-width: 480px){
+  .wrap{
+    width: 100%;
+    padding-inline: 1rem;
+  }
+  header{ padding: 0.5rem 0; }
+  .nav{
+    padding: 0.35rem 0.45rem 0.35rem 0.75rem;
+    gap: 0.5rem;
+  }
+  .brand{
+    font-size: 0.84rem;
+    gap: 0.45rem;
+  }
+  .brand span{
+    max-width: 110px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .brand-logo{
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+  }
+  .nav ul{ gap: 0.15rem; }
+  .nav li a{
+    padding: 0.35rem 0.6rem;
+    font-size: 0.78rem;
+  }
+  
+  h1{
+    font-size: 2.2rem !important;
+  }
+  .intro p{
+    font-size: 0.92rem;
+    line-height: 1.65;
+    margin-top: 1rem;
+  }
+  
+  .email{
+    padding: 0.85rem 1rem;
+    margin-top: 1.5rem;
+    width: 100%;
+  }
+  .email span{
+    font-size: 0.88rem;
+  }
+  .copy{
+    padding: 0.35rem 0.75rem;
+    font-size: 0.78rem;
+  }
+  
+  .socials{
+    margin-top: 2rem;
+  }
+  .socials a{
+    padding: 0.9rem 0.25rem;
+  }
+  
+  .card{
+    padding: 1.5rem 1.25rem;
+    border-radius: 22px;
+  }
+  .card h2{
+    font-size: 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  input, textarea{
+    padding: 0.8rem 0.95rem;
+    font-size: 16px; /* Prevents auto zoom in iOS Safari */
+    border-radius: 12px;
+  }
+  .send{
+    padding: 0.85rem;
+    font-size: 0.92rem;
+  }
+  
+  #toast-bubble{
+    left: 1rem;
+    right: 1rem;
+    bottom: 1.25rem;
+    padding: 12px 16px;
+    border-radius: 16px;
+  }
+  
+  footer .wrap{
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+  }
+  #back-top{
+    bottom: 1.25rem;
+    right: 1.25rem;
+    width: 40px;
+    height: 40px;
+  }
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}#bgcanvas{display:none}}
 </style>
 </head>
 <body>
 
 <div id="bg" aria-hidden="true">
+  <canvas id="bgcanvas"></canvas>
   <video id="bgvideo" muted loop playsinline preload="auto"><source src="bg.mp4" type="video/mp4"></video>
   <div class="shade"></div>
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
 </div>
 
-<!-- BUBBLE NOTIFIKASI SUKSES -->
-<div id="success-toast">
-  <span style="font-size: 1.4rem;">✨</span>
+<!-- TOAST NOTIFICATION -->
+<div id="toast-bubble" role="status" aria-live="polite">
+  <span id="toast-icon" style="font-size: 1.6rem;">✨</span>
   <div>
-    <h4 style="font-weight: 700; font-size: 0.95rem; color: var(--accent);">Pesan Terkirim!</h4>
-    <p style="font-size: 0.8rem; color: var(--muted);">Terima kasih, pesan Anda berhasil masuk ke email saya.</p>
+    <h4 id="toast-title" style="font-weight: 700; font-size: 0.98rem; color: var(--accent);">Pesan Terkirim!</h4>
+    <p id="toast-desc" style="font-size: 0.82rem; color: var(--muted);">Terima kasih, pesan Anda berhasil dikirimkan ke email saya.</p>
   </div>
 </div>
 
 <header>
   <div class="wrap">
     <div class="nav">
-      <a href="index.html" class="brand">M. Fadhil Aditya</a>
+      <a href="index.html" class="brand">
+        <img src="logo.jpg" alt="FX Logo" class="brand-logo">
+        <span>M. Fadhil Aditya</span>
+      </a>
       <nav aria-label="Navigasi utama">
         <ul>
           <li><a href="index.html">Home</a></li>
@@ -171,36 +352,56 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem
   <div class="wrap layout">
     <div class="intro">
       <h1>Ayo ngobrol</h1>
-      <p>Punya tawaran kolaborasi backend, proyek microservices, atau sekadar ingin menyapa? Kirim pesan lewat form atau hubungi saya langsung.</p>
+      <p>Punya tawaran kolaborasi proyek web fullstack, frontend interaktif, arsitektur microservices API, atau sekadar ingin berdiskusi teknologi? Kirim pesan lewat form atau kontak saya langsung.</p>
 
       <div class="email">
-        <span id="mail">dhillditya@gmail.com</span>
+        <div class="spotlight"></div>
+        <div class="email-content">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <span id="mail">dhillditya@gmail.com</span>
+        </div>
         <button class="copy" type="button" id="copy">Salin</button>
       </div>
 
       <ul class="socials" aria-label="Media sosial">
-        <li><a href="https://github.com/mfadilafitiya" target="_blank" rel="noopener"><span><b>GitHub</b> <small>mfadilafitiya</small></span><span class="arr" aria-hidden="true">&#8599;</span></a></li>
-        <li><a href="https://www.instagram.com/dhill28.__" target="_blank" rel="noopener"><span><b>Instagram</b> <small>dhill28.__</small></span><span class="arr" aria-hidden="true">&#8599;</span></a></li>
-        <li><a href="https://www.tiktok.com/@someone27._2?_r=1&_t=ZS-9AZWj0bQ60w" target="_blank" rel="noopener"><span><b>TikTok</b> <small>someone27._2</small></span><span class="arr" aria-hidden="true">&#8599;</span></a></li>
+        <li>
+          <a href="https://github.com/mfadilafitiya" target="_blank" rel="noopener">
+            <span><b>GitHub</b> <small>@mfadilafitiya</small></span>
+            <span class="arr" aria-hidden="true">&#8599;</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com/dhill28.__" target="_blank" rel="noopener">
+            <span><b>Instagram</b> <small>@dhill28.__</small></span>
+            <span class="arr" aria-hidden="true">&#8599;</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.tiktok.com/@someone27._2?_r=1&_t=ZS-9AZWj0bQ60w" target="_blank" rel="noopener">
+            <span><b>TikTok</b> <small>@someone27._2</small></span>
+            <span class="arr" aria-hidden="true">&#8599;</span>
+          </a>
+        </li>
       </ul>
-      <p class="where">Berbasis di Indonesia</p>
+      <p class="where">Berbasis di Indonesia · Terbuka untuk Remote & Hybrid</p>
     </div>
 
     <div class="card">
+      <div class="spotlight"></div>
       <h2>Kirim pesan</h2>
       <form action="https://formsubmit.co/ajax/dhillditya@gmail.com" method="POST" id="form">
         <input type="hidden" name="_captcha" value="false">
         <div class="field">
-          <label for="name">Nama</label>
+          <label for="name">Nama Lengkap</label>
           <input id="name" type="text" name="name" placeholder="Nama Anda" autocomplete="name" required>
         </div>
         <div class="field">
-          <label for="email">Email</label>
+          <label for="email">Alamat Email</label>
           <input id="email" type="email" name="email" placeholder="email@example.com" autocomplete="email" required>
         </div>
         <div class="field">
-          <label for="message">Pesan</label>
-          <textarea id="message" name="message" rows="5" placeholder="Tulis pesan Anda..." required></textarea>
+          <label for="message">Pesan atau Tawaran Proyek</label>
+          <textarea id="message" name="message" rows="5" placeholder="Tuliskan pesan, penawaran proyek web fullstack, atau pertanyaan Anda..." required></textarea>
         </div>
         <button class="send" type="submit" id="send">Kirim pesan</button>
       </form>
@@ -208,43 +409,187 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem
   </div>
 </main>
 
+<button id="back-top" aria-label="Kembali ke atas">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+</button>
+
 <footer>
   <div class="wrap">
     <span>Dirancang dan dibuat oleh M. Fadhil Aditya</span>
-    <span>© <span id="yr"></span> M. Fadhil Aditya</span>
+    <span>© <span id="yr"></span> M. Fadhil Aditya · Fullstack Developer</span>
   </div>
 </footer>
 
 <script>
 (function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.getElementById('yr').textContent = new Date().getFullYear();
 
+  // Background Video Handler
   var v = document.getElementById('bgvideo');
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ v.remove(); }
+  if(reduce){ v.remove(); }
   else {
     v.addEventListener('canplay', function(){ v.classList.add('on'); v.play().catch(function(){}); });
     v.addEventListener('error', function(){ v.remove(); }, true);
   }
 
-  var btn = document.getElementById('copy');
-  btn.addEventListener('click', function(){
+  // Interactive Particle Constellation Canvas
+  var canvas = document.getElementById('bgcanvas');
+  if(canvas && !reduce){
+    var ctx = canvas.getContext('2d');
+    var w, h, particles = [];
+    var mouse = { x: -1000, y: -1000, radius: 140 };
+
+    function resizeCanvas(){
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      initParticles();
+    }
+
+    function initParticles(){
+      particles = [];
+      var count = Math.min(Math.floor((w * h) / 18000), 55);
+      for(var i = 0; i < count; i++){
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          radius: Math.random() * 1.6 + 0.8,
+          alpha: Math.random() * 0.4 + 0.2
+        });
+      }
+    }
+
+    function drawCanvas(){
+      ctx.clearRect(0, 0, w, h);
+      for(var i = 0; i < particles.length; i++){
+        var p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if(p.x < 0) p.x = w; else if(p.x > w) p.x = 0;
+        if(p.y < 0) p.y = h; else if(p.y > h) p.y = 0;
+
+        var dxm = mouse.x - p.x;
+        var dym = mouse.y - p.y;
+        var distM = Math.sqrt(dxm * dxm + dym * dym);
+        var pAlpha = p.alpha;
+        if(distM < mouse.radius){
+          pAlpha = Math.min(0.9, p.alpha + (1 - distM / mouse.radius) * 0.5);
+        }
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(201, 189, 255, ' + pAlpha + ')';
+        ctx.fill();
+
+        for(var j = i + 1; j < particles.length; j++){
+          var p2 = particles[j];
+          var dx = p.x - p2.x;
+          var dy = p.y - p2.y;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          if(dist < 110){
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            var lineAlpha = (1 - dist / 110) * 0.18;
+            ctx.strokeStyle = 'rgba(169, 212, 255, ' + lineAlpha + ')';
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(drawCanvas);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('mousemove', function(e){
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+    window.addEventListener('mouseleave', function(){
+      mouse.x = -1000;
+      mouse.y = -1000;
+    });
+
+    resizeCanvas();
+    drawCanvas();
+  }
+
+  // 3D Tilt & Mouse Spotlight on Card & Email Box
+  if(!reduce && window.matchMedia('(hover: hover)').matches){
+    var tiltElements = document.querySelectorAll('.card, .email');
+    tiltElements.forEach(function(card){
+      card.addEventListener('mousemove', function(e){
+        var rect = card.getBoundingClientRect();
+        var x = e.clientX - rect.left;
+        var y = e.clientY - rect.top;
+        card.style.setProperty('--mx', x + 'px');
+        card.style.setProperty('--my', y + 'px');
+
+        var centerX = rect.width / 2;
+        var centerY = rect.height / 2;
+        var rotateX = ((y - centerY) / centerY) * -4;
+        var rotateY = ((x - centerX) / centerX) * 4;
+        card.style.transform = 'perspective(900px) rotateX(' + rotateX.toFixed(2) + 'deg) rotateY(' + rotateY.toFixed(2) + 'deg) translateY(-4px)';
+      });
+      card.addEventListener('mouseleave', function(){
+        card.style.transform = '';
+      });
+    });
+  }
+
+  // Copy Email Functionality
+  var copyBtn = document.getElementById('copy');
+  copyBtn.addEventListener('click', function(){
     var text = document.getElementById('mail').textContent;
-    function done(){ btn.textContent = 'Tersalin'; setTimeout(function(){ btn.textContent = 'Salin'; }, 1800); }
-    if(navigator.clipboard){ navigator.clipboard.writeText(text).then(done, function(){ btn.textContent = 'Gagal'; }); }
-    else { btn.textContent = 'Gagal'; }
+    function done(){
+      copyBtn.textContent = 'Tersalin! ✨';
+      copyBtn.style.borderColor = 'var(--accent-2)';
+      copyBtn.style.color = 'var(--accent-2)';
+      setTimeout(function(){
+        copyBtn.textContent = 'Salin';
+        copyBtn.style.borderColor = '';
+        copyBtn.style.color = '';
+      }, 2000);
+    }
+    if(navigator.clipboard){
+      navigator.clipboard.writeText(text).then(done, function(){ copyBtn.textContent = 'Gagal'; });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      done();
+    }
   });
 
-  // AJAX Form Submit dengan Gelembung Sukses (Tanpa Pindah Halaman)
-  const form = document.getElementById('form');
-  const toast = document.getElementById('success-toast');
-  const sendBtn = document.getElementById('send');
+  // AJAX Form Submit with Toast Feedback
+  var form = document.getElementById('form');
+  var toast = document.getElementById('toast-bubble');
+  var toastTitle = document.getElementById('toast-title');
+  var toastDesc = document.getElementById('toast-desc');
+  var toastIcon = document.getElementById('toast-icon');
+  var sendBtn = document.getElementById('send');
+
+  function showToast(title, desc, icon, isError){
+    toastTitle.textContent = title;
+    toastDesc.textContent = desc;
+    toastIcon.textContent = icon;
+    if(isError){ toast.classList.add('error'); toastTitle.style.color = '#ff7b72'; }
+    else { toast.classList.remove('error'); toastTitle.style.color = 'var(--accent)'; }
+    toast.classList.add('show');
+    setTimeout(function(){ toast.classList.remove('show'); }, 4500);
+  }
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
     sendBtn.disabled = true;
     sendBtn.textContent = 'Mengirim...';
 
-    const formData = new FormData(form);
+    var formData = new FormData(form);
 
     fetch(form.action, {
       method: 'POST',
@@ -252,27 +597,33 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem
       headers: {
         'Accept': 'application/json'
       }
-    }).then(response => {
-      if (response.ok) {
-        toast.classList.add('show');
+    }).then(function(response){
+      if(response.ok){
+        showToast('Pesan Terkirim!', 'Terima kasih, pesan Anda berhasil dikirimkan ke email saya.', '✨', false);
         form.reset();
-        sendBtn.disabled = false;
-        sendBtn.textContent = 'Kirim pesan';
-
-        setTimeout(() => {
-          toast.classList.remove('show');
-        }, 4000);
       } else {
-        alert('Terjadi kesalahan saat mengirim pesan. Silakan coba lagi.');
-        sendBtn.disabled = false;
-        sendBtn.textContent = 'Kirim pesan';
+        showToast('Gagal Mengirim', 'Terjadi kesalahan pada server. Silakan coba kembali nanti.', '⚠️', true);
       }
-    }).catch(error => {
-      alert('Gagal terhubung ke server.');
+      sendBtn.disabled = false;
+      sendBtn.textContent = 'Kirim pesan';
+    }).catch(function(error){
+      showToast('Koneksi Gagal', 'Gagal terhubung ke jaringan server. Silakan periksa koneksi Anda.', '❌', true);
       sendBtn.disabled = false;
       sendBtn.textContent = 'Kirim pesan';
     });
   });
+
+  // Back to Top Button
+  var backTop = document.getElementById('back-top');
+  if(backTop){
+    window.addEventListener('scroll', function(){
+      if(window.scrollY > 400){ backTop.classList.add('show'); }
+      else { backTop.classList.remove('show'); }
+    });
+    backTop.addEventListener('click', function(){
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
 })();
 </script>
 </body>
