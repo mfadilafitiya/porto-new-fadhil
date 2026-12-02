@@ -92,6 +92,7 @@ h1{font:800 clamp(2.6rem,6vw,4.6rem)/1 var(--display);letter-spacing:-.035em;
 .shot{height:160px;position:relative;border-bottom:1px solid var(--line);background:linear-gradient(135deg,rgba(201,189,255,.16),rgba(169,212,255,.06));display:grid;place-items:center}
 .shot svg{width:68px;height:68px;stroke:var(--accent);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.9;animation:bob 5s ease-in-out infinite}
 .project:nth-child(2) .shot svg{stroke:var(--accent-2);animation-delay:-2s}
+.project:nth-child(3) .shot svg{stroke:var(--accent-3);animation-delay:-3.5s}
 @keyframes bob{50%{transform:translateY(-5px)}}
 .shot .dots{position:absolute;top:16px;left:18px;display:flex;gap:6px}
 .shot .dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25)}
@@ -103,6 +104,8 @@ h1{font:800 clamp(2.6rem,6vw,4.6rem)/1 var(--display);letter-spacing:-.035em;
 .chips li{padding:.3rem .75rem;border-radius:8px;background:rgba(201,189,255,.1);border:1px solid var(--line);font-size:.82rem;font-weight:600;color:var(--text)}
 .link{margin-top:auto;display:inline-flex;align-items:center;gap:.5rem;font-weight:600;font-size:.92rem;color:var(--accent);width:fit-content;padding-bottom:2px;border-bottom:1px solid var(--line);transition:border-color .2s,gap .25s,color .2s}
 .link:hover{border-color:var(--accent);color:var(--text);gap:.8rem}
+.links{margin-top:auto;display:flex;flex-wrap:wrap;gap:.6rem 1.5rem}
+.links .link{margin-top:0}
 
 /* Sertifikat Cards */
 .cert{
@@ -406,6 +409,32 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
             <span>Lihat repository</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="spotlight"></div>
+        <div class="shot" aria-hidden="true">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <svg viewBox="0 0 64 64"><path d="M32 54s-16-16-16-28a16 16 0 0 1 32 0c0 12-16 28-16 28z"/><circle cx="32" cy="26" r="6"/></svg>
+        </div>
+        <div class="body">
+          <span class="kind">Web Edukasi & Pelaporan Warga · Proyek UAS Hukum</span>
+          <h2>Ruang Jalan Kita</h2>
+          <p>Platform edukasi dan pelaporan warga untuk merespons penyalahgunaan trotoar yang dipakai parkir atau berjualan. Memuat edukasi aturan dan kewenangan Satpol PP serta Dishub, form laporan (jenis pelanggaran, lokasi, koordinat atau link Google Maps) dengan pratinjau pesan otomatis yang terhubung langsung ke WhatsApp instansi, serta draf laporan lokal. Dibuat sebagai proyek kelompok UAS mata kuliah Hukum.</p>
+          <ul class="chips">
+            <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Geolocation API</li><li>WhatsApp (wa.me)</li><li>Vercel</li>
+          </ul>
+          <div class="links">
+            <a class="link" href="https://ruang-jalan-kita.vercel.app/" target="_blank" rel="noopener">
+              <span>Buka website</span>
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+            <a class="link" href="https://github.com/mfadilafitiya/ruang-jalan-kita.git" target="_blank" rel="noopener">
+              <span>Lihat repository</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
         </div>
       </article>
     </div>
