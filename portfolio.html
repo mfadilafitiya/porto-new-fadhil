@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portfolio – M. Fadhil Aditya | Fullstack Developer</title>
 <meta name="description" content="Kumpulan proyek Fullstack, Modern Frontend, Arsitektur Microservices, Keamanan Sistem, dan Sertifikat resmi M. Fadhil Aditya.">
-<link rel="icon" type="image/jpeg" href="logo.jpg">
-<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
+<link rel="apple-touch-icon" href="assets/images/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="fx-theme.css">
+<script>try{if(sessionStorage.getItem('fxIncoming'))document.documentElement.classList.add('fx-incoming');}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/fx-theme.css">
 <style>
 :root{
   --bg:#0f0e17;--bg-2:rgba(32,29,46,.65);--bg-card:rgba(26,23,38,.78);--line:rgba(255,255,255,.12);
@@ -332,7 +333,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 
 <div id="bg" aria-hidden="true">
   <canvas id="bgcanvas"></canvas>
-  <video id="bgvideo" muted loop playsinline preload="none"><source src="bg.mp4" type="video/mp4"></video>
+  <video id="bgvideo" autoplay muted loop playsinline preload="auto"><source src="assets/media/bg.mp4" type="video/mp4"></video>
   <div class="shade"></div>
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
 </div>
@@ -341,7 +342,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
   <div class="wrap">
     <div class="nav">
       <a href="index.html#home" class="brand">
-        <img src="logo.jpg" alt="FX Logo" class="brand-logo" decoding="async">
+        <img src="assets/images/logo.jpg" alt="FX Logo" class="brand-logo" decoding="async">
         <span>M. Fadhil Aditya</span>
       </a>
       <nav aria-label="Navigasi utama">
@@ -459,7 +460,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
           <span style="font-size: 2rem; display: block; margin-bottom: 0.5rem;">📜</span>
           <h3>Dokumen Sertifikat Resmi (PDF)</h3>
           <p>Klik tombol di bawah untuk melihat dokumen sertifikat secara penuh.</p>
-          <a class="btn" href="sertifikat-pkl.pdf" target="_blank" rel="noopener" style="width: 100%;">
+          <a class="btn" href="assets/docs/sertifikat-pkl.pdf" target="_blank" rel="noopener" style="width: 100%;">
             <span>📄 Buka Dokumen Sertifikat</span>
           </a>
         </div>
@@ -485,7 +486,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
           <span style="font-size: 2rem; display: block; margin-bottom: 0.5rem;">📜</span>
           <h3>Dokumen Sertifikat Resmi (PDF)</h3>
           <p>Klik tombol di bawah untuk melihat dokumen sertifikat secara penuh.</p>
-          <a class="btn" href="sertifikat-huawei-hcia-datacom.pdf" target="_blank" rel="noopener" style="width: 100%;">
+          <a class="btn" href="assets/docs/sertifikat-huawei-hcia-datacom.pdf" target="_blank" rel="noopener" style="width: 100%;">
             <span>📄 Buka Dokumen Sertifikat</span>
           </a>
         </div>
@@ -511,7 +512,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
           <span style="font-size: 2rem; display: block; margin-bottom: 0.5rem;">📜</span>
           <h3>Dokumen Sertifikat Resmi (PNG)</h3>
           <p>Klik tombol di bawah untuk melihat dokumen sertifikat secara penuh.</p>
-          <a class="btn" href="HCIA-Security%20V4.0%20Course.png" target="_blank" rel="noopener" style="width: 100%;">
+          <a class="btn" href="assets/docs/HCIA-Security%20V4.0%20Course.png" target="_blank" rel="noopener" style="width: 100%;">
             <span>🖼️ Buka Dokumen Sertifikat</span>
           </a>
         </div>
@@ -579,7 +580,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
   </div>
 </footer>
 
-<script src="fx-motion.js"></script>
+<script src="assets/js/fx-motion.js"></script>
 <script>
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -587,9 +588,11 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 
   // Background Video Handler
   var v = document.getElementById('bgvideo');
-  if(reduce){ v.remove(); }
-  else {
-    v.addEventListener('canplay', function(){ v.classList.add('on'); v.play().catch(function(){}); });
+  if(reduce){ if(v) v.remove(); }
+  else if(v){
+    var playBgVid = function(){ v.classList.add('on'); v.play().catch(function(){}); };
+    if(v.readyState >= 2){ playBgVid(); }
+    else { v.addEventListener('canplay', playBgVid); }
     v.addEventListener('error', function(){ v.remove(); }, true);
   }
 

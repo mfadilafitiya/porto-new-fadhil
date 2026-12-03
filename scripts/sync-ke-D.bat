@@ -10,10 +10,10 @@ echo.
 echo ===================================================================
 echo [2/2] Menyalin file portofolio Fullstack baru ke D:\Porto-Fadhil...
 echo ===================================================================
-copy /Y "%~dp0index.html" "D:\Porto-Fadhil\index.html"
-copy /Y "%~dp0portfolio.html" "D:\Porto-Fadhil\portfolio.html"
-copy /Y "%~dp0contact.html" "D:\Porto-Fadhil\contact.html"
-copy /Y "%~dp0logo.jpg" "D:\Porto-Fadhil\logo.jpg"
+copy /Y "%~dp0..\index.html" "D:\Porto-Fadhil\index.html"
+copy /Y "%~dp0..\portfolio.html" "D:\Porto-Fadhil\portfolio.html"
+copy /Y "%~dp0..\contact.html" "D:\Porto-Fadhil\contact.html"
+xcopy /E /I /Y "%~dp0..\assets" "D:\Porto-Fadhil\assets"
 
 echo.
 echo ===================================================================

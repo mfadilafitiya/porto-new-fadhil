@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kontak – M. Fadhil Aditya | Fullstack Developer</title>
 <meta name="description" content="Hubungi M. Fadhil Aditya untuk kolaborasi proyek web fullstack, frontend modern, arsitektur microservices, atau konsultasi teknologi.">
-<link rel="icon" type="image/jpeg" href="logo.jpg">
-<link rel="apple-touch-icon" href="logo.jpg">
+<link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
+<link rel="apple-touch-icon" href="assets/images/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="fx-theme.css">
+<script>try{if(sessionStorage.getItem('fxIncoming'))document.documentElement.classList.add('fx-incoming');}catch(e){}</script>
+<link rel="stylesheet" href="assets/css/fx-theme.css">
 <style>
 :root{
   --bg:#0f0e17;--bg-2:rgba(32,29,46,.65);--bg-3:rgba(18,16,28,.8);--bg-card:rgba(26,23,38,.82);
@@ -152,7 +153,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--accent);background:rg
   border-color: #ff7b72;
 }
 
-/* ===== Tanggapan & Ulasan Form Layout (Feed & Cards in fx-theme.css) ===== */
+/* ===== Tanggapan & Ulasan Form Layout (Feed & Cards in assets/css/fx-theme.css) ===== */
 .reviews-section{
   margin-top:4.5rem;
   padding-top:3.5rem;
@@ -431,7 +432,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 
 <div id="bg" aria-hidden="true">
   <canvas id="bgcanvas"></canvas>
-  <video id="bgvideo" muted loop playsinline preload="none"><source src="bg.mp4" type="video/mp4"></video>
+  <video id="bgvideo" autoplay muted loop playsinline preload="auto"><source src="assets/media/bg.mp4" type="video/mp4"></video>
   <div class="shade"></div>
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
 </div>
@@ -449,7 +450,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
   <div class="wrap">
     <div class="nav">
       <a href="index.html#home" class="brand">
-        <img src="logo.jpg" alt="FX Logo" class="brand-logo" decoding="async">
+        <img src="assets/images/logo.jpg" alt="FX Logo" class="brand-logo" decoding="async">
         <span>M. Fadhil Aditya</span>
       </a>
       <nav aria-label="Navigasi utama">
@@ -616,7 +617,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
   </div>
 </footer>
 
-<script src="fx-motion.js"></script>
+<script src="assets/js/fx-motion.js"></script>
 <script>
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -624,9 +625,11 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 
   // Background Video Handler
   var v = document.getElementById('bgvideo');
-  if(reduce){ v.remove(); }
-  else {
-    v.addEventListener('canplay', function(){ v.classList.add('on'); v.play().catch(function(){}); });
+  if(reduce){ if(v) v.remove(); }
+  else if(v){
+    var playBgVid = function(){ v.classList.add('on'); v.play().catch(function(){}); };
+    if(v.readyState >= 2){ playBgVid(); }
+    else { v.addEventListener('canplay', playBgVid); }
     v.addEventListener('error', function(){ v.remove(); }, true);
   }
 

@@ -30,13 +30,23 @@
     isMobile = window.innerWidth <= 768;
     var vid = document.getElementById('bgvideo');
     if (vid) {
-      if (isLite || isMobile || saveData) {
+      if (reduce || saveData) {
         vid.pause();
         vid.removeAttribute('src');
         while (vid.firstChild) vid.removeChild(vid.firstChild);
         vid.remove();
       } else {
-        vid.preload = 'metadata';
+        var activate = function () {
+          vid.classList.add('on');
+          vid.play().catch(function () {});
+        };
+        vid.preload = 'auto';
+        if (vid.readyState >= 2) {
+          activate();
+        } else {
+          vid.addEventListener('canplay', activate, { once: true });
+          vid.load();
+        }
         document.addEventListener('visibilitychange', function () {
           if (!vid.isConnected) return;
           if (document.hidden) vid.pause();
@@ -109,7 +119,7 @@
       '</div>' +
       '<div class="fx-hud-center">' +
         '<div class="fx-hud-row">' +
-          '<div class="fx-hud-avatar"><img id="fxHudImg" src="start.jpeg" alt="Fadhil" decoding="async"></div>' +
+          '<div class="fx-hud-avatar"><img id="fxHudImg" src="assets/images/start.jpeg" alt="Fadhil" decoding="async"></div>' +
           '<div class="fx-hud-banner">' +
             '<div class="fx-cyber-heading" id="fxHudTitle">FADHIL // START</div>' +
             '<div class="fx-chrome-bar">' +
@@ -133,8 +143,8 @@
     if (!stage) buildStage();
     opts = opts || {};
     if (els.img) {
-      els.img.src = opts.image || 'start.jpeg';
-      els.img.onerror = function () { this.onerror = null; this.src = 'logo.jpg'; };
+      els.img.src = opts.image || 'assets/images/start.jpeg';
+      els.img.onerror = function () { this.onerror = null; this.src = 'assets/images/logo.jpg'; };
     }
     if (els.title) els.title.textContent = opts.title || 'FADHIL // START';
     if (els.label) els.label.textContent = opts.label || 'FULLSTACK PORTFOLIO 2026';
@@ -213,7 +223,7 @@
       label: 'FULLSTACK DEVELOPER',
       badge: 'PORTFOLIO 2026',
       subline: 'MEMBUKA HALAMAN HOME...',
-      image: 'start.jpeg'
+      image: 'assets/images/start.jpeg'
     });
 
     stage.className = 'active';
@@ -224,18 +234,18 @@
       stage.classList.remove('phase-cover');
       stage.classList.add('phase-hold');
       if (onCovered) onCovered();
-    }, 560);
+    }, 520);
 
     later(function () {
       stage.classList.remove('phase-hold');
       stage.classList.add('phase-part');
       burst(window.innerWidth / 2, window.innerHeight / 2, 12);
-    }, 950);
+    }, 860);
 
     later(function () {
       stage.className = '';
       if (onDone) onDone();
-    }, 1620);
+    }, 1560);
   }
 
   function playNavOut(opts, targetUrl) {
@@ -256,34 +266,50 @@
 
     later(function () {
       window.location.href = targetUrl;
-    }, 480);
+    }, 500);
+  }
+
+  function clearIncomingClass() {
+    document.documentElement.classList.remove('fx-incoming');
   }
 
   function checkIncomingReveal() {
-    if (reduce || isLite) return;
+    if (reduce || isLite) {
+      clearIncomingClass();
+      return;
+    }
     var raw = null;
     try {
       raw = sessionStorage.getItem('fxIncoming');
       sessionStorage.removeItem('fxIncoming');
     } catch (e) {}
-    if (!raw) return;
+    if (!raw) {
+      clearIncomingClass();
+      return;
+    }
 
     var opts = {};
     try { opts = JSON.parse(raw) || {}; } catch (e) {}
     buildStage();
     setStageContent(opts);
-    stage.className = 'active phase-hold';
+    stage.className = 'active phase-hold fx-no-trans';
     void stage.offsetWidth;
 
-    later(function () {
-      stage.classList.remove('phase-hold');
-      stage.classList.add('phase-part');
-      burst(window.innerWidth / 2, window.innerHeight / 2, 10);
-    }, 120);
-
-    later(function () {
-      stage.className = '';
-    }, 780);
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        stage.classList.remove('fx-no-trans');
+        void stage.offsetWidth;
+        clearIncomingClass();
+        later(function () {
+          stage.classList.remove('phase-hold');
+          stage.classList.add('phase-part');
+          burst(window.innerWidth / 2, window.innerHeight / 2, 10);
+        }, 60);
+        later(function () {
+          stage.className = '';
+        }, 780);
+      });
+    });
   }
 
   function animatePanel(panelEl, tabName) {
@@ -316,7 +342,7 @@
         label: 'PROYEK · SERTIFIKAT · TECH STACK',
         badge: 'EXPLORE WORK',
         subline: 'MEMBUKA HALAMAN PORTFOLIO...',
-        image: 'profil.jpeg'
+        image: 'assets/images/profil.jpeg'
       };
     }
     if (href.indexOf('contact.html') !== -1) {
@@ -325,7 +351,7 @@
         label: 'KOLABORASI & PENAWARAN PROYEK',
         badge: 'SIAP TERHUBUNG',
         subline: 'MEMBUKA HALAMAN CONTACT...',
-        image: 'logo.jpg'
+        image: 'assets/images/logo.jpg'
       };
     }
     if (href.indexOf('index.html#home') !== -1) {
@@ -334,7 +360,7 @@
         label: 'M. FADHIL ADITYA · FULLSTACK',
         badge: 'HOME READY',
         subline: 'KEMBALI KE HALAMAN HOME...',
-        image: 'start.jpeg'
+        image: 'assets/images/start.jpeg'
       };
     }
     if (href === 'index.html' || href.indexOf('index.html?') !== -1) {
@@ -343,7 +369,7 @@
         label: 'LAYAR PEMBUKA INTERAKTIF',
         badge: 'REPLAY START',
         subline: 'MEMBUKA LAYAR START...',
-        image: 'start.jpeg'
+        image: 'assets/images/start.jpeg'
       };
     }
     return null;
@@ -412,6 +438,7 @@
   }
 
   window.addEventListener('pageshow', function (e) {
+    clearIncomingClass();
     if (e.persisted && stage) {
       clearTimers();
       stage.className = '';

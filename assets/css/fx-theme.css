@@ -17,6 +17,22 @@
   --fx-cyber: 'Chakra Petch', 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
 }
 
+/* Native cross-document View Transition + Pre-Paint Zero-Flash Curtain */
+@view-transition {
+  navigation: auto;
+}
+html.fx-incoming body {
+  overflow: hidden;
+}
+html.fx-incoming::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 48%, #26164e 0%, #150e2b 48%, #0d0a19 100%);
+}
+
 /* Global responsiveness & tap ergonomics */
 html, body {
   overflow-x: clip;
@@ -31,23 +47,23 @@ a, button, [role="tab"] {
 #bg .blob,
 #intro .in-bg .bl {
   filter: none !important;
-  opacity: 0.48 !important;
+  opacity: 0.65 !important;
   background: transparent !important;
   will-change: transform;
 }
 #bg .b1,
 #intro .in-bg .bl1 {
-  background: radial-gradient(circle, rgba(201, 189, 255, 0.42) 0%, rgba(201, 189, 255, 0.12) 40%, transparent 70%) !important;
+  background: radial-gradient(circle, rgba(201, 189, 255, 0.45) 0%, rgba(201, 189, 255, 0.14) 40%, transparent 70%) !important;
 }
 #bg .b2 {
-  background: radial-gradient(circle, rgba(169, 212, 255, 0.34) 0%, rgba(169, 212, 255, 0.08) 42%, transparent 70%) !important;
+  background: radial-gradient(circle, rgba(169, 212, 255, 0.36) 0%, rgba(169, 212, 255, 0.1) 42%, transparent 70%) !important;
 }
 #bg .b3 {
-  background: radial-gradient(circle, rgba(255, 205, 184, 0.28) 0%, rgba(255, 205, 184, 0.06) 42%, transparent 70%) !important;
+  background: radial-gradient(circle, rgba(255, 205, 184, 0.3) 0%, rgba(255, 205, 184, 0.08) 42%, transparent 70%) !important;
 }
 #bg .b4,
 #intro .in-bg .bl2 {
-  background: radial-gradient(circle, rgba(169, 212, 255, 0.28) 0%, rgba(159, 232, 210, 0.06) 42%, transparent 70%) !important;
+  background: radial-gradient(circle, rgba(159, 232, 210, 0.28) 0%, rgba(159, 232, 210, 0.08) 42%, transparent 70%) !important;
 }
 .aura-glow {
   filter: none !important;
@@ -301,14 +317,18 @@ h1.title .rotator-wrap {
   display: flex;
   pointer-events: all;
 }
+#fx-stage.fx-no-trans *,
+#fx-stage.fx-no-trans {
+  transition: none !important;
+  animation: none !important;
+}
 
 .fx-backdrop {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 50% 48%, rgba(235, 238, 245, 0.14) 0%, rgba(122, 69, 232, 0.24) 36%, rgba(11, 9, 20, 0.94) 80%);
+  background: radial-gradient(circle at 50% 48%, #26164e 0%, #150e2b 48%, #0d0a19 100%);
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.26s ease;
 }
 #fx-stage.phase-cover .fx-backdrop,
 #fx-stage.phase-hold .fx-backdrop {
@@ -316,7 +336,7 @@ h1.title .rotator-wrap {
 }
 #fx-stage.phase-part .fx-backdrop {
   opacity: 0;
-  transition: opacity 0.55s ease 0.1s;
+  transition: opacity 0.58s cubic-bezier(.4, 0, .2, 1) 0.08s;
 }
 
 .fx-energy-ring {
@@ -328,7 +348,7 @@ h1.title .rotator-wrap {
   opacity: 0;
   transform: scale(0.4) rotate(0deg);
   will-change: transform, opacity;
-  transition: transform 0.65s cubic-bezier(.22, 1, .36, 1), opacity 0.4s ease;
+  transition: transform 0.48s cubic-bezier(.22, 1, .36, 1), opacity 0.3s ease;
 }
 #fx-stage.phase-cover .fx-energy-ring,
 #fx-stage.phase-hold .fx-energy-ring {
@@ -338,7 +358,7 @@ h1.title .rotator-wrap {
 #fx-stage.phase-part .fx-energy-ring {
   opacity: 0;
   transform: scale(1.55) rotate(190deg);
-  transition: transform 0.55s ease, opacity 0.4s ease;
+  transition: transform 0.55s ease, opacity 0.38s ease;
 }
 
 /* Purple Storm Clouds */
@@ -350,7 +370,7 @@ h1.title .rotator-wrap {
   min-width: 340px;
   pointer-events: none;
   will-change: transform, opacity;
-  transition: transform 0.62s cubic-bezier(.22, 1, .36, 1), opacity 0.4s ease;
+  transition: transform 0.46s cubic-bezier(.22, 1, .36, 1), opacity 0.32s ease;
 }
 .fx-cloud-bank svg {
   width: 100%;
@@ -374,12 +394,12 @@ h1.title .rotator-wrap {
 #fx-stage.phase-part .fx-cloud-left {
   transform: translate3d(-118%, -3%, 0);
   opacity: 0;
-  transition: transform 0.68s cubic-bezier(.6, 0, .25, 1), opacity 0.45s ease 0.14s;
+  transition: transform 0.68s cubic-bezier(.22, 1, .36, 1), opacity 0.46s ease 0.16s;
 }
 #fx-stage.phase-part .fx-cloud-right {
   transform: translate3d(118%, 3%, 0);
   opacity: 0;
-  transition: transform 0.68s cubic-bezier(.6, 0, .25, 1), opacity 0.45s ease 0.14s;
+  transition: transform 0.68s cubic-bezier(.22, 1, .36, 1), opacity 0.46s ease 0.16s;
 }
 
 /* Swirling Wind Ribbons Across Clouds */
@@ -390,7 +410,7 @@ h1.title .rotator-wrap {
   opacity: 0;
   transform: scaleX(0.75);
   will-change: transform, opacity;
-  transition: transform 0.6s cubic-bezier(.22, 1, .36, 1), opacity 0.3s ease;
+  transition: transform 0.46s cubic-bezier(.22, 1, .36, 1), opacity 0.28s ease;
 }
 .fx-wind-wrap svg {
   width: 100%;
@@ -399,7 +419,7 @@ h1.title .rotator-wrap {
 .fx-wind-path {
   stroke-dasharray: 1200;
   stroke-dashoffset: 1200;
-  transition: stroke-dashoffset 0.78s cubic-bezier(.22, 1, .36, 1);
+  transition: stroke-dashoffset 0.54s cubic-bezier(.22, 1, .36, 1);
 }
 #fx-stage.phase-cover .fx-wind-wrap,
 #fx-stage.phase-hold .fx-wind-wrap {
@@ -426,9 +446,9 @@ h1.title .rotator-wrap {
   align-items: center;
   gap: 0.8rem;
   opacity: 0;
-  transform: translate3d(0, 24px, 0) scale(0.86);
+  transform: translate3d(0, 22px, 0) scale(0.88);
   will-change: transform, opacity;
-  transition: transform 0.5s cubic-bezier(.22, 1.24, .36, 1), opacity 0.32s ease;
+  transition: transform 0.42s cubic-bezier(.22, 1.2, .36, 1), opacity 0.28s ease;
 }
 #fx-stage.phase-cover .fx-hud-center,
 #fx-stage.phase-hold .fx-hud-center {
@@ -437,8 +457,8 @@ h1.title .rotator-wrap {
 }
 #fx-stage.phase-part .fx-hud-center {
   opacity: 0;
-  transform: translate3d(0, -18px, 0) scale(1.06);
-  transition: transform 0.4s ease, opacity 0.3s ease;
+  transform: translate3d(0, -16px, 0) scale(1.05);
+  transition: transform 0.42s ease, opacity 0.32s ease;
 }
 
 .fx-hud-row {
