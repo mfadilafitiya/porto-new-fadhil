@@ -391,7 +391,34 @@
   function bindInteractions() {
     ensureStartNavButton();
 
+    var hdr = document.querySelector('body > header');
+    if (hdr) {
+      var lastY = window.scrollY;
+      var onScrollHdr = function () {
+        var scrolled = window.scrollY > 60;
+        hdr.classList.toggle('fx-scrolled', scrolled);
+        if (!scrolled || Math.abs(window.scrollY - lastY) > 18) {
+          hdr.classList.remove('fx-open');
+        }
+        lastY = window.scrollY;
+      };
+      window.addEventListener('scroll', onScrollHdr, { passive: true });
+      onScrollHdr();
+    }
+
     document.addEventListener('click', function (e) {
+      if (hdr && hdr.classList.contains('fx-scrolled') && hdr.classList.contains('fx-open') && !e.target.closest('header .nav')) {
+        hdr.classList.remove('fx-open');
+      }
+
+      var brandClick = e.target.closest('header .brand');
+      if (brandClick && hdr && hdr.classList.contains('fx-scrolled') && !hdr.classList.contains('fx-open')) {
+        e.preventDefault();
+        hdr.classList.add('fx-open');
+        burstFromEl(brandClick, e, 10);
+        pulseElement(brandClick);
+        return;
+      }
       var startBtn = e.target.closest('[data-fx-start]');
       if (startBtn) {
         e.preventDefault();

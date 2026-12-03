@@ -122,8 +122,178 @@ a, button, [role="tab"] {
   50% { transform: scale(1.4); opacity: 0.55; }
 }
 
-/* Harmonize existing site accents with white-to-gray metallic chrome energy */
-.nav li a.fx-nav-start {
+/* ===== Floating Pill Navbar with FX Logo Icon ===== */
+body > header {
+  position: fixed !important;
+  top: 1.05rem !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 60 !important;
+  width: max-content !important;
+  max-width: calc(100vw - 1.25rem) !important;
+  padding: 0 !important;
+  pointer-events: none;
+  transition: top 0.25s ease, opacity 0.3s ease, transform 0.3s ease;
+}
+body.intro-open > header {
+  opacity: 0;
+  transform: translate(-50%, -18px) !important;
+}
+body > header.fx-scrolled {
+  top: 0.65rem !important;
+}
+body > header .wrap {
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+body > header .nav {
+  pointer-events: auto;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.45rem !important;
+  padding: 0.36rem 0.45rem !important;
+  border-radius: 999px !important;
+  background: linear-gradient(145deg, rgba(28, 24, 44, 0.86), rgba(16, 14, 26, 0.92)) !important;
+  border: 1px solid rgba(235, 238, 245, 0.22) !important;
+  box-shadow:
+    0 16px 38px -10px rgba(0, 0, 0, 0.72),
+    0 0 28px -8px rgba(201, 189, 255, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  transition: gap 0.36s cubic-bezier(.22, 1, .36, 1), padding 0.36s cubic-bezier(.22, 1, .36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+body > header .nav:hover {
+  border-color: rgba(235, 238, 245, 0.38) !important;
+  box-shadow:
+    0 20px 44px -10px rgba(0, 0, 0, 0.78),
+    0 0 34px -6px rgba(201, 189, 255, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+body > header .brand {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: none !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  border-radius: 999px !important;
+}
+body > header .brand-logo {
+  width: 34px !important;
+  height: 34px !important;
+  border-radius: 999px !important;
+  object-fit: cover !important;
+  border: 1.5px solid rgba(235, 238, 245, 0.45) !important;
+  box-shadow: 0 0 14px rgba(201, 189, 255, 0.4) !important;
+  display: block;
+  transition: width 0.32s cubic-bezier(.22, 1, .36, 1), height 0.32s cubic-bezier(.22, 1, .36, 1), transform 0.28s cubic-bezier(.34, 1.56, .64, 1), box-shadow 0.25s, border-color 0.25s;
+}
+body > header .brand:hover .brand-logo {
+  transform: scale(1.1) rotate(-6deg);
+  border-color: #ffffff !important;
+  box-shadow: 0 0 20px rgba(235, 238, 245, 0.68) !important;
+}
+body > header .nav-sep {
+  width: 1px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.16);
+  margin-inline: 0.1rem;
+  flex: none;
+  transition: width 0.28s ease, opacity 0.22s ease, margin 0.28s ease;
+}
+body > header .nav nav {
+  max-width: 540px;
+  opacity: 1;
+  overflow: hidden;
+  transform: scale(1);
+  transform-origin: left center;
+  transition: max-width 0.4s cubic-bezier(.22, 1, .36, 1), opacity 0.24s ease 0.08s, transform 0.32s ease;
+}
+/* Saat di-scroll: pill mengecil mulus menjadi ikon logo FX */
+body > header.fx-scrolled:not(.fx-open) .nav {
+  gap: 0 !important;
+  padding: 0.28rem !important;
+  border-color: rgba(235, 238, 245, 0.42) !important;
+  box-shadow:
+    0 12px 30px -6px rgba(0, 0, 0, 0.78),
+    0 0 26px rgba(201, 189, 255, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+}
+body > header.fx-scrolled:not(.fx-open) .brand-logo {
+  width: 38px !important;
+  height: 38px !important;
+  border-color: rgba(235, 238, 245, 0.72) !important;
+}
+body > header.fx-scrolled:not(.fx-open) .nav-sep {
+  width: 0 !important;
+  opacity: 0 !important;
+  margin-inline: 0 !important;
+}
+body > header.fx-scrolled:not(.fx-open) .nav nav {
+  max-width: 0 !important;
+  opacity: 0 !important;
+  transform: scale(0.84);
+  pointer-events: none;
+  transition: max-width 0.34s cubic-bezier(.4, 0, .2, 1), opacity 0.16s ease, transform 0.26s ease;
+}
+/* Hover di desktop otomatis membuka kembali floating pill */
+@media (hover: hover) {
+  body > header.fx-scrolled .nav:hover {
+    gap: 0.45rem !important;
+    padding: 0.36rem 0.45rem !important;
+  }
+  body > header.fx-scrolled .nav:hover .brand-logo {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  body > header.fx-scrolled .nav:hover .nav-sep {
+    width: 1px !important;
+    opacity: 1 !important;
+    margin-inline: 0.1rem !important;
+  }
+  body > header.fx-scrolled .nav:hover nav {
+    max-width: 540px !important;
+    opacity: 1 !important;
+    transform: scale(1);
+    pointer-events: auto;
+    transition: max-width 0.4s cubic-bezier(.22, 1, .36, 1), opacity 0.24s ease 0.08s, transform 0.32s ease;
+  }
+}
+body > header .nav ul {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.22rem !important;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+body > header .nav li a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0.44rem 0.95rem !important;
+  border-radius: 999px !important;
+  font-size: 0.86rem !important;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: background 0.22s, color 0.22s, transform 0.22s, box-shadow 0.22s;
+}
+body > header .nav li a:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-1px);
+}
+body > header .nav li a[aria-current="page"] {
+  background: linear-gradient(115deg, #ffffff, #d2d6e0 58%, var(--accent)) !important;
+  color: #141320 !important;
+  font-weight: 700 !important;
+  box-shadow: 0 4px 18px -2px rgba(235, 238, 245, 0.45) !important;
+}
+body > header .nav li a.fx-nav-start {
   color: var(--fx-silver);
   border: 1px solid rgba(225, 229, 238, 0.32);
   background: rgba(255, 255, 255, 0.08);
@@ -133,11 +303,74 @@ a, button, [role="tab"] {
   text-transform: uppercase;
   white-space: nowrap;
 }
-.nav li a.fx-nav-start:hover {
+body > header .nav li a.fx-nav-start:hover {
   background: linear-gradient(120deg, #ffffff, var(--fx-silver-mid));
-  color: #141320;
+  color: #141320 !important;
   border-color: transparent;
   box-shadow: 0 0 18px rgba(240, 242, 248, 0.42);
+}
+
+/* Clearance for fixed floating pill header */
+body > main {
+  padding-top: 5.5rem !important;
+}
+body > main .hero {
+  padding-top: 1.5rem !important;
+  min-height: calc(100vh - 5.5rem) !important;
+}
+@media (max-width: 768px) {
+  body > main {
+    padding-top: 4.8rem !important;
+  }
+}
+@media (max-width: 480px) {
+  body > header {
+    top: 0.65rem !important;
+  }
+  body > header .nav {
+    gap: 0.22rem !important;
+    padding: 0.28rem 0.34rem !important;
+  }
+  body > header .brand-logo {
+    width: 28px !important;
+    height: 28px !important;
+  }
+  body > header.fx-scrolled:not(.fx-open) .nav {
+    gap: 0 !important;
+    padding: 0.24rem !important;
+  }
+  body > header.fx-scrolled:not(.fx-open) .brand-logo {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  body > header .nav-sep {
+    height: 16px;
+    margin-inline: 0.04rem;
+  }
+  body > header .nav ul {
+    gap: 0.14rem !important;
+  }
+  body > header .nav li a {
+    padding: 0.36rem 0.56rem !important;
+    font-size: 0.74rem !important;
+  }
+  body > header .nav li a.fx-nav-start {
+    padding: 0.36rem 0.52rem !important;
+    font-size: 0.7rem !important;
+  }
+  body > main {
+    padding-top: 4.35rem !important;
+  }
+}
+@media (max-width: 380px) {
+  body > header .nav li a {
+    padding: 0.34rem 0.46rem !important;
+    font-size: 0.71rem !important;
+  }
+  body > header .nav li a.fx-nav-start {
+    padding: 0.34rem 0.42rem !important;
+    font-size: 0.67rem !important;
+  }
 }
 
 /* Intro screen white-gray chrome enhancement */
