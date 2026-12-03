@@ -403,7 +403,7 @@
         }
       }
 
-      var interactive = e.target.closest('button, .chips li, .focus article, .stat, .project, .cert, .tech, .float-card, .email');
+      var interactive = e.target.closest('button, .chips li, .focus article, .stat, .project, .cert, .tech, .float-card, .email, .fx-rv-card');
       if (interactive) {
         burstFromEl(interactive, e, 8);
         pulseElement(interactive);
@@ -426,6 +426,197 @@
     playNavOut: playNavOut,
     animatePanel: animatePanel,
     isLite: isLite
+  };
+
+  // Shared Global Reviews Engine (Supabase + Offline Cache)
+  var RV_URL = 'https://ywolfubnkpgibyxfmzpu.supabase.co/rest/v1/reviews';
+  var RV_KEY = 'sb_publishable_Cz_e-8yj7MIR0lgwCaYzqA_qrlCC1m8';
+  var RV_CACHE = 'fadhil_portfolio_reviews_cache_v1';
+
+  function loadRvCache() {
+    try {
+      var raw = localStorage.getItem(RV_CACHE);
+      if (!raw) return [];
+      var parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveRvCache(list) {
+    try {
+      localStorage.setItem(RV_CACHE, JSON.stringify(list));
+    } catch (e) {}
+  }
+
+  function rvInitials(name) {
+    var parts = String(name || 'CL').trim().split(/\s+/);
+    if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+    return parts[0].slice(0, 2).toUpperCase();
+  }
+
+  function rvFormatDate(ts) {
+    try {
+      return new Date(ts).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+    } catch (e) {
+      return 'Baru saja';
+    }
+  }
+
+  function rvStars(n) {
+    var val = Math.max(1, Math.min(5, Number(n) || 5));
+    return '★★★★★'.slice(0, val) + '☆☆☆☆☆'.slice(0, 5 - val);
+  }
+
+  function computeSummary(list) {
+    var count = list.length;
+    var avg = '5.0';
+    if (count > 0) {
+      var sum = list.reduce(function (acc, item) { return acc + (Number(item.rating) || 5); }, 0);
+      avg = (sum / count).toFixed(1);
+    }
+    return { count: count, avg: avg };
+  }
+
+  function renderFeed(feedEl, list, opts) {
+    if (!feedEl) return;
+    opts = opts || {};
+    var filter = opts.filter || 'all';
+    var loading = !!opts.loading;
+    var limit = opts.limit || 0;
+    var filtered = filter === 'all'
+      ? list
+      : list.filter(function (item) { return item.category === filter; });
+    if (limit > 0) filtered = filtered.slice(0, limit);
+
+    feedEl.innerHTML = '';
+
+    if (loading && !list.length) {
+      var loadBox = document.createElement('div');
+      loadBox.className = 'rv-empty';
+      var lb = document.createElement('b');
+      lb.textContent = 'Memuat tanggapan...';
+      var lp = document.createElement('p');
+      lp.textContent = 'Sedang mengambil ulasan global dari server.';
+      loadBox.appendChild(lb);
+      loadBox.appendChild(lp);
+      feedEl.appendChild(loadBox);
+      return;
+    }
+
+    if (!filtered.length) {
+      var empty = document.createElement('div');
+      empty.className = 'rv-empty';
+      var eb = document.createElement('b');
+      eb.textContent = list.length ? 'Belum ada tanggapan di kategori ini' : 'Belum ada tanggapan tersimpan';
+      var ep = document.createElement('p');
+      ep.textContent = list.length
+        ? 'Pilih kategori lain atau tulis tanggapan baru.'
+        : 'Jadilah yang pertama mengisi tanggapan kerja sama / jasa coding, dan ulasan Anda akan langsung tampil di sini.';
+      empty.appendChild(eb);
+      empty.appendChild(ep);
+      feedEl.appendChild(empty);
+      return;
+    }
+
+    filtered.forEach(function (item, idx) {
+      var card = document.createElement('article');
+      card.className = 'fx-rv-card rv-enter';
+      card.style.setProperty('--rv-idx', idx);
+
+      var top = document.createElement('div');
+      top.className = 'rv-top';
+
+      var av = document.createElement('div');
+      av.className = 'rv-avatar';
+      av.textContent = rvInitials(item.name);
+
+      var author = document.createElement('div');
+      author.className = 'rv-author';
+      var b = document.createElement('b');
+      b.textContent = item.name;
+      var sp = document.createElement('span');
+      sp.textContent = item.role || 'Klien & Partner';
+      author.appendChild(b);
+      author.appendChild(sp);
+
+      top.appendChild(av);
+      top.appendChild(author);
+
+      var meta = document.createElement('div');
+      meta.className = 'rv-meta';
+      var cat = document.createElement('span');
+      cat.className = 'rv-cat';
+      cat.textContent = item.category;
+      var stars = document.createElement('span');
+      stars.className = 'rv-stars';
+      stars.setAttribute('aria-label', item.rating + ' dari 5 bintang');
+      stars.textContent = rvStars(item.rating);
+      meta.appendChild(cat);
+      meta.appendChild(stars);
+
+      var msg = document.createElement('p');
+      msg.className = 'rv-text';
+      msg.textContent = '“' + item.message + '”';
+
+      var foot = document.createElement('div');
+      foot.className = 'rv-date';
+      var dLeft = document.createElement('span');
+      dLeft.textContent = rvFormatDate(item.created_at || item.createdAt);
+      var dRight = document.createElement('span');
+      dRight.className = 'rv-live-tag';
+      dRight.textContent = 'Global Verified';
+      foot.appendChild(dLeft);
+      foot.appendChild(dRight);
+
+      card.appendChild(top);
+      card.appendChild(meta);
+      card.appendChild(msg);
+      card.appendChild(foot);
+      feedEl.appendChild(card);
+    });
+  }
+
+  function fetchGlobalReviews(limit) {
+    var maxRows = limit || 50;
+    return fetch(RV_URL + '?select=id,name,role,category,rating,message,created_at&order=created_at.desc&limit=' + maxRows, {
+      method: 'GET',
+      headers: { 'apikey': RV_KEY }
+    }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    }).then(function (rows) {
+      if (Array.isArray(rows)) {
+        saveRvCache(rows);
+        return rows;
+      }
+      return loadRvCache();
+    });
+  }
+
+  function postGlobalReview(payload) {
+    return fetch(RV_URL, {
+      method: 'POST',
+      headers: {
+        'apikey': RV_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=representation'
+      },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    });
+  }
+
+  window.FXReviews = {
+    loadCache: loadRvCache,
+    saveCache: saveRvCache,
+    computeSummary: computeSummary,
+    renderFeed: renderFeed,
+    fetchGlobal: fetchGlobalReviews,
+    postReview: postGlobalReview
   };
 
   function onReady() {

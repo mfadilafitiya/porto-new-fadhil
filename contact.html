@@ -152,6 +152,104 @@ input:focus,textarea:focus{outline:none;border-color:var(--accent);background:rg
   border-color: #ff7b72;
 }
 
+/* ===== Tanggapan & Ulasan Form Layout (Feed & Cards in fx-theme.css) ===== */
+.reviews-section{
+  margin-top:4.5rem;
+  padding-top:3.5rem;
+  border-top:1px solid var(--line);
+}
+.reviews-grid-layout{
+  display:grid;
+  grid-template-columns:minmax(290px,380px) 1fr;
+  gap:2rem;
+  align-items:start;
+}
+.review-form-card{
+  padding:1.75rem;
+  border-radius:24px;
+}
+.review-form-card h3{
+  font:700 1.3rem var(--display);
+  color:var(--text);
+  margin-bottom:.35rem;
+}
+.review-form-card .rv-sub{
+  font-size:.86rem;
+  color:var(--muted);
+  margin-bottom:1.25rem;
+}
+.rv-cat-group{
+  display:flex;
+  flex-wrap:wrap;
+  gap:.45rem;
+}
+.rv-cat-btn{
+  font:600 .78rem var(--body);
+  padding:.4rem .8rem;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:rgba(255,255,255,.04);
+  color:var(--muted);
+  cursor:pointer;
+  transition:all .2s ease;
+}
+.rv-cat-btn:hover{
+  color:var(--text);
+  border-color:rgba(235,238,245,.4);
+}
+.rv-cat-btn.active{
+  background:rgba(235,238,245,.15);
+  border-color:#e4e7ee;
+  color:#ffffff;
+  box-shadow:0 0 14px -4px rgba(235,238,245,.45);
+}
+
+/* Interactive 5-Star Selector */
+.rv-stars-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:.75rem;
+  padding:.55rem .85rem;
+  border-radius:14px;
+  background:var(--bg-3);
+  border:1px solid var(--line);
+}
+.rv-stars-input{
+  display:inline-flex;
+  gap:.25rem;
+}
+.rv-star{
+  background:none;
+  border:0;
+  padding:.15rem .2rem;
+  font-size:1.45rem;
+  line-height:1;
+  color:rgba(255,255,255,.22);
+  cursor:pointer;
+  transition:transform .18s cubic-bezier(.34,1.56,.64,1),color .18s,text-shadow .18s;
+}
+.rv-star.on{
+  color:#ffd86b;
+  text-shadow:0 0 12px rgba(255,216,107,.55);
+}
+.rv-star:hover{
+  transform:scale(1.22);
+}
+.rv-rating-label{
+  font-size:.8rem;
+  font-weight:600;
+  color:var(--muted);
+}
+.rv-char-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:.35rem;
+  font-size:.76rem;
+  color:var(--muted);
+}
+
 /* Back to Top Floating Button */
 #back-top{
   position:fixed;bottom:2rem;right:2rem;z-index:45;width:44px;height:44px;border-radius:50%;
@@ -188,6 +286,10 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
     gap: 3rem;
     max-width: 600px;
     margin-inline: auto;
+  }
+  .reviews-grid-layout{
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
   }
   main{ padding-top: 2.5rem; }
 }
@@ -289,6 +391,18 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
     padding: 0.85rem;
     font-size: 0.92rem;
   }
+  .reviews-section{
+    margin-top: 3rem;
+    padding-top: 2.5rem;
+  }
+  .review-form-card{
+    padding: 1.25rem;
+    border-radius: 18px;
+  }
+  .rv-stars-row{
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
   
   #toast-bubble{
     left: 1rem;
@@ -386,6 +500,10 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
         </li>
       </ul>
       <p class="where">Berbasis di Indonesia · Terbuka untuk Remote & Hybrid</p>
+      <a href="#reviews" class="fx-halftone-badge" style="margin-top:1.15rem;text-decoration:none;">
+        <span class="fx-pulse-dot"></span>
+        <span>★ Lihat &amp; Tulis Tanggapan (<span id="rvQuickCount">0</span>)</span>
+      </a>
     </div>
 
     <div class="card">
@@ -409,6 +527,82 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
       </form>
     </div>
   </div>
+
+  <!-- Tanggapan & Ulasan Kerja Sama / Jasa Coding -->
+  <section class="wrap reviews-section" id="reviews" aria-labelledby="reviews-heading">
+    <div class="fx-rv-head">
+      <div>
+        <span class="fx-halftone-badge"><span class="fx-pulse-dot"></span><span>FEEDBACK // ULASAN GLOBAL</span></span>
+        <h2 class="fx-rv-title" id="reviews-heading">Tanggapan &amp; Ulasan</h2>
+        <p class="fx-rv-desc">Pernah bekerja sama proyek web, pembuatan website, atau menggunakan layanan coding/joki bersama saya? Tulis tanggapan Anda dan lihat langsung tampil untuk semua pengunjung.</p>
+      </div>
+      <div class="fx-rv-summary" aria-live="polite">
+        <div class="rs-score"><i>★</i><span id="rvAvg">5.0</span></div>
+        <div class="rs-meta">
+          <b id="rvTotal">0 Tanggapan</b>
+          <span>Kepuasan Kerja Sama</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="fx-rv-filters" role="group" aria-label="Filter tanggapan berdasarkan layanan" id="rvFilters">
+      <button type="button" class="rv-filter" data-filter="all" aria-pressed="true">Semua</button>
+      <button type="button" class="rv-filter" data-filter="Kolaborasi Proyek" aria-pressed="false">Kolaborasi Proyek</button>
+      <button type="button" class="rv-filter" data-filter="Pembuatan Web" aria-pressed="false">Pembuatan Web</button>
+      <button type="button" class="rv-filter" data-filter="Joki / Tugas Coding" aria-pressed="false">Joki / Tugas Coding</button>
+      <button type="button" class="rv-filter" data-filter="Backend & API" aria-pressed="false">Backend &amp; API</button>
+    </div>
+
+    <div class="reviews-grid-layout">
+      <div class="card review-form-card">
+        <h3>Tulis Tanggapan</h3>
+        <p class="rv-sub">Ulasan Anda akan langsung tampil di papan ini &amp; halaman Home.</p>
+        <form id="reviewForm">
+          <div class="field">
+            <label for="rvName">Nama / Panggilan</label>
+            <input id="rvName" type="text" maxlength="40" placeholder="Contoh: Rafi Pratama" required>
+          </div>
+          <div class="field">
+            <label for="rvRole">Peran / Nama Proyek <small style="color:var(--muted);font-weight:500">(opsional)</small></label>
+            <input id="rvRole" type="text" maxlength="48" placeholder="Contoh: Klien Landing Page / Mahasiswa">
+          </div>
+          <div class="field">
+            <label>Jenis Kerja Sama</label>
+            <div class="rv-cat-group" id="rvCatGroup" role="radiogroup" aria-label="Pilih jenis kerja sama">
+              <button type="button" class="rv-cat-btn active" data-cat="Kolaborasi Proyek">Kolaborasi Proyek</button>
+              <button type="button" class="rv-cat-btn" data-cat="Pembuatan Web">Pembuatan Web</button>
+              <button type="button" class="rv-cat-btn" data-cat="Joki / Tugas Coding">Joki / Tugas Coding</button>
+              <button type="button" class="rv-cat-btn" data-cat="Backend & API">Backend &amp; API</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Rating Kepuasan</label>
+            <div class="rv-stars-row">
+              <div class="rv-stars-input" id="rvStarsInput" role="radiogroup" aria-label="Rating bintang">
+                <button type="button" class="rv-star on" data-val="1" aria-label="1 bintang">★</button>
+                <button type="button" class="rv-star on" data-val="2" aria-label="2 bintang">★</button>
+                <button type="button" class="rv-star on" data-val="3" aria-label="3 bintang">★</button>
+                <button type="button" class="rv-star on" data-val="4" aria-label="4 bintang">★</button>
+                <button type="button" class="rv-star on" data-val="5" aria-label="5 bintang">★</button>
+              </div>
+              <span class="rv-rating-label" id="rvRatingLabel">Sangat Puas (5/5)</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="rvMessage">Tanggapan Anda</label>
+            <textarea id="rvMessage" rows="4" maxlength="320" placeholder="Ceritakan pengalaman bekerja sama atau hasil pengerjaannya..." required></textarea>
+            <div class="rv-char-row">
+              <span>Tampil langsung setelah dikirim</span>
+              <span id="rvCharCount">0 / 320</span>
+            </div>
+          </div>
+          <button class="send" type="submit" id="rvSubmit">Kirim Tanggapan</button>
+        </form>
+      </div>
+
+      <div class="fx-rv-feed" id="reviewsFeed" aria-live="polite"></div>
+    </div>
+  </section>
 </main>
 
 <button id="back-top" aria-label="Kembali ke atas">
@@ -534,7 +728,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 
   // 3D Tilt & Mouse Spotlight on Card & Email Box
   if(!reduce && window.matchMedia('(hover: hover)').matches){
-    var tiltElements = document.querySelectorAll('.card, .email');
+    var tiltElements = document.querySelectorAll('.card:not(.review-form-card), .email');
     tiltElements.forEach(function(card){
       card.addEventListener('mousemove', function(e){
         var rect = card.getBoundingClientRect();
@@ -629,6 +823,182 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
       sendBtn.textContent = 'Kirim pesan';
     });
   });
+
+  // Client Reviews / Tanggapan Kerja Sama System (Global via Shared FXReviews)
+  (function initReviews(){
+    var reviewForm = document.getElementById('reviewForm');
+    var feed = document.getElementById('reviewsFeed');
+    var avgEl = document.getElementById('rvAvg');
+    var totalEl = document.getElementById('rvTotal');
+    var quickCountEl = document.getElementById('rvQuickCount');
+    var filtersEl = document.getElementById('rvFilters');
+    var catGroup = document.getElementById('rvCatGroup');
+    var starsWrap = document.getElementById('rvStarsInput');
+    var ratingLabel = document.getElementById('rvRatingLabel');
+    var msgInput = document.getElementById('rvMessage');
+    var charCount = document.getElementById('rvCharCount');
+    var submitBtn = document.getElementById('rvSubmit');
+    if(!reviewForm || !feed || !window.FXReviews) return;
+
+    var selectedCat = 'Kolaborasi Proyek';
+    var selectedRating = 5;
+    var activeFilter = 'all';
+    var reviewsCache = window.FXReviews.loadCache();
+    var isLoading = true;
+    var ratingTextMap = {
+      1: 'Kurang (1/5)',
+      2: 'Cukup (2/5)',
+      3: 'Baik (3/5)',
+      4: 'Puas (4/5)',
+      5: 'Sangat Puas (5/5)'
+    };
+
+    function syncUI(){
+      var s = window.FXReviews.computeSummary(reviewsCache);
+      if(avgEl) avgEl.textContent = s.avg;
+      if(totalEl) totalEl.textContent = s.count + ' Tanggapan';
+      if(quickCountEl) quickCountEl.textContent = s.count;
+      window.FXReviews.renderFeed(feed, reviewsCache, {
+        filter: activeFilter,
+        loading: isLoading
+      });
+    }
+
+    function refreshFromServer(){
+      window.FXReviews.fetchGlobal(50).then(function(rows){
+        isLoading = false;
+        reviewsCache = rows;
+        syncUI();
+      }).catch(function(err){
+        isLoading = false;
+        syncUI();
+        if(window.console) console.warn('Gagal memuat ulasan Supabase:', err);
+      });
+    }
+
+    if(catGroup){
+      var catBtns = catGroup.querySelectorAll('.rv-cat-btn');
+      catBtns.forEach(function(btn){
+        btn.addEventListener('click', function(){
+          catBtns.forEach(function(x){ x.classList.remove('active'); });
+          btn.classList.add('active');
+          selectedCat = btn.getAttribute('data-cat') || 'Kolaborasi Proyek';
+        });
+      });
+    }
+
+    function paintStars(val){
+      if(!starsWrap) return;
+      starsWrap.querySelectorAll('.rv-star').forEach(function(st){
+        var v = Number(st.getAttribute('data-val'));
+        st.classList.toggle('on', v <= val);
+      });
+      if(ratingLabel) ratingLabel.textContent = ratingTextMap[val] || '';
+    }
+
+    if(starsWrap){
+      starsWrap.querySelectorAll('.rv-star').forEach(function(st){
+        st.addEventListener('mouseenter', function(){
+          paintStars(Number(st.getAttribute('data-val')));
+        });
+        st.addEventListener('click', function(){
+          selectedRating = Number(st.getAttribute('data-val')) || 5;
+          paintStars(selectedRating);
+        });
+      });
+      starsWrap.addEventListener('mouseleave', function(){
+        paintStars(selectedRating);
+      });
+    }
+
+    if(msgInput && charCount){
+      msgInput.addEventListener('input', function(){
+        charCount.textContent = msgInput.value.length + ' / 320';
+      });
+    }
+
+    if(filtersEl){
+      var filterBtns = filtersEl.querySelectorAll('.rv-filter');
+      filterBtns.forEach(function(fb){
+        fb.addEventListener('click', function(){
+          filterBtns.forEach(function(x){ x.setAttribute('aria-pressed', 'false'); });
+          fb.setAttribute('aria-pressed', 'true');
+          activeFilter = fb.getAttribute('data-filter') || 'all';
+          syncUI();
+        });
+      });
+    }
+
+    reviewForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var nameVal = document.getElementById('rvName').value.trim();
+      var roleVal = document.getElementById('rvRole').value.trim();
+      var msgVal = msgInput.value.trim();
+      if(!nameVal || !msgVal) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Mengirim...';
+
+      var payload = {
+        name: nameVal,
+        role: roleVal,
+        category: selectedCat,
+        rating: selectedRating,
+        message: msgVal
+      };
+
+      window.FXReviews.postReview(payload).then(function(inserted){
+        var newRow = (Array.isArray(inserted) && inserted[0]) ? inserted[0] : Object.assign({
+          id: Date.now(),
+          created_at: new Date().toISOString()
+        }, payload);
+
+        reviewsCache.unshift(newRow);
+        window.FXReviews.saveCache(reviewsCache);
+
+        activeFilter = 'all';
+        if(filtersEl){
+          filtersEl.querySelectorAll('.rv-filter').forEach(function(fb){
+            fb.setAttribute('aria-pressed', fb.getAttribute('data-filter') === 'all' ? 'true' : 'false');
+          });
+        }
+
+        syncUI();
+        reviewForm.reset();
+        selectedRating = 5;
+        paintStars(5);
+        if(charCount) charCount.textContent = '0 / 320';
+        if(window.FXMotion) window.FXMotion.burstFromEl(submitBtn, null, 18);
+        showToast('Tanggapan Terkirim!', 'Terima kasih, ulasan Anda sekarang sudah tampil secara global.', '⭐', false);
+        feed.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        try {
+          var copyData = new FormData();
+          copyData.append('_captcha', 'false');
+          copyData.append('_subject', 'Tanggapan Baru Portfolio: ' + payload.name + ' (' + payload.rating + '/5)');
+          copyData.append('name', payload.name);
+          copyData.append('role', payload.role || '-');
+          copyData.append('category', payload.category);
+          copyData.append('rating', payload.rating + ' / 5');
+          copyData.append('message', payload.message);
+          fetch('https://formsubmit.co/ajax/dhillditya@gmail.com', {
+            method: 'POST',
+            body: copyData,
+            headers: { 'Accept': 'application/json' }
+          }).catch(function(){});
+        } catch(err){}
+      }).catch(function(){
+        showToast('Gagal Menyimpan Ulasan', 'Pastikan koneksi internet aktif dan coba lagi.', '⚠️', true);
+      }).finally(function(){
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Kirim Tanggapan';
+      });
+    });
+
+    paintStars(selectedRating);
+    syncUI();
+    refreshFromServer();
+  })();
 
   // Back to Top Button
   var backTop = document.getElementById('back-top');

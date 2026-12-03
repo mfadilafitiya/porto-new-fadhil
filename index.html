@@ -1020,10 +1020,37 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
         </div>
       </div>
       <div class="stats reveal">
-        <div class="stat"><b data-count="2" data-suffix="+">0+</b><span>Proyek Unggulan</span></div>
-        <div class="stat"><b data-count="2" data-suffix="">0</b><span>Sertifikasi Resmi</span></div>
-        <div class="stat"><b data-count="100" data-suffix="%">0%</b><span>Komitmen & Integritas Kode</span></div>
+        <div class="stat"><b data-count="3" data-suffix="+">3+</b><span>Proyek Unggulan</span></div>
+        <div class="stat"><b data-count="3" data-suffix="">3</b><span>Sertifikasi Resmi</span></div>
+        <div class="stat"><b data-count="100" data-suffix="%">100%</b><span>Komitmen & Integritas Kode</span></div>
       </div>
+    </div>
+  </section>
+
+  <section id="ulasan">
+    <div class="wrap">
+      <div class="fx-rv-head reveal">
+        <div>
+          <span class="fx-halftone-badge"><span class="fx-pulse-dot"></span><span>TESTIMONI GLOBAL // LIVE</span></span>
+          <h2 class="fx-rv-title">Tanggapan Klien &amp; Partner</h2>
+          <p class="fx-rv-desc">Ulasan nyata dari klien dan rekan kerja sama proyek web, frontend-backend, maupun layanan coding.</p>
+        </div>
+        <div class="fx-rv-actions">
+          <div class="fx-rv-summary" aria-live="polite">
+            <div class="rs-score"><i>★</i><span id="homeRvAvg">5.0</span></div>
+            <div class="rs-meta">
+              <b id="homeRvTotal">0 Tanggapan</b>
+              <span>Rating Global</span>
+            </div>
+          </div>
+          <a href="contact.html#reviews" class="btn primary">
+            <span>+ Tulis Tanggapan</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="fx-rv-feed" id="homeReviewsFeed" aria-live="polite"></div>
     </div>
   </section>
 </main>
@@ -1465,6 +1492,29 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
     countUp();
     setupScrollReveal();
   }
+
+  // Live Global Reviews on Home
+  (function initHomeReviews(){
+    var feed = document.getElementById('homeReviewsFeed');
+    var avgEl = document.getElementById('homeRvAvg');
+    var totalEl = document.getElementById('homeRvTotal');
+    if(!feed || !window.FXReviews) return;
+
+    function apply(list, isLoading){
+      var s = window.FXReviews.computeSummary(list);
+      if(avgEl) avgEl.textContent = s.avg;
+      if(totalEl) totalEl.textContent = s.count + ' Tanggapan';
+      window.FXReviews.renderFeed(feed, list, { loading: isLoading, limit: 6 });
+    }
+
+    var cached = window.FXReviews.loadCache();
+    apply(cached, true);
+    window.FXReviews.fetchGlobal(6).then(function(rows){
+      apply(rows, false);
+    }).catch(function(){
+      apply(cached, false);
+    });
+  })();
 
   // ===== Intro ala menu game =====
   function runIntro(){
