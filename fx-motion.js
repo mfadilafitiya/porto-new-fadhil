@@ -1,5 +1,16 @@
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  var saveData = !!(conn && conn.saveData);
+  var lowCpu = typeof navigator.hardwareConcurrency === 'number' && navigator.hardwareConcurrency <= 2;
+  var lowMem = typeof navigator.deviceMemory === 'number' && navigator.deviceMemory <= 2;
+  var isLite = reduce || saveData || (lowCpu && lowMem);
+  var isMobile = window.innerWidth <= 768;
+
+  if (isLite && document.body) {
+    document.body.classList.add('fx-lite');
+  }
+
   var burstLayer = null;
   var stage = null;
   var els = {};
@@ -13,6 +24,26 @@
     var id = setTimeout(fn, ms);
     activeTimer.push(id);
     return id;
+  }
+
+  function optimizeMedia() {
+    isMobile = window.innerWidth <= 768;
+    var vid = document.getElementById('bgvideo');
+    if (vid) {
+      if (isLite || isMobile || saveData) {
+        vid.pause();
+        vid.removeAttribute('src');
+        while (vid.firstChild) vid.removeChild(vid.firstChild);
+        vid.remove();
+      } else {
+        vid.preload = 'metadata';
+        document.addEventListener('visibilitychange', function () {
+          if (!vid.isConnected) return;
+          if (document.hidden) vid.pause();
+          else vid.play().catch(function () {});
+        });
+      }
+    }
   }
 
   function buildStage() {
@@ -78,7 +109,7 @@
       '</div>' +
       '<div class="fx-hud-center">' +
         '<div class="fx-hud-row">' +
-          '<div class="fx-hud-avatar"><img id="fxHudImg" src="start.jpeg" alt="Fadhil"></div>' +
+          '<div class="fx-hud-avatar"><img id="fxHudImg" src="start.jpeg" alt="Fadhil" decoding="async"></div>' +
           '<div class="fx-hud-banner">' +
             '<div class="fx-cyber-heading" id="fxHudTitle">FADHIL // START</div>' +
             '<div class="fx-chrome-bar">' +
@@ -114,37 +145,38 @@
   }
 
   function burst(x, y, count) {
-    if (reduce) return;
+    if (reduce || isLite) return;
     if (!burstLayer) buildStage();
     var ripple = document.createElement('span');
     ripple.className = 'fx-ripple';
     ripple.style.left = x + 'px';
     ripple.style.top = y + 'px';
     burstLayer.appendChild(ripple);
-    setTimeout(function () { ripple.remove(); }, 600);
+    setTimeout(function () { ripple.remove(); }, 520);
 
-    var n = count || 12;
+    var maxSparks = window.innerWidth <= 768 ? 6 : (count || 10);
+    var n = Math.min(count || 10, maxSparks);
     var palette = ['#ffffff', '#d4d8e2', '#9ca3b4', '#c9bdff'];
     for (var i = 0; i < n; i++) {
       var sp = document.createElement('span');
       sp.className = 'fx-spark';
       var angle = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.45;
-      var dist = 36 + Math.random() * 68;
+      var dist = (window.innerWidth <= 768 ? 26 : 36) + Math.random() * 54;
       sp.style.left = x + 'px';
       sp.style.top = y + 'px';
       sp.style.setProperty('--tx', (Math.cos(angle) * dist).toFixed(1) + 'px');
       sp.style.setProperty('--ty', (Math.sin(angle) * dist).toFixed(1) + 'px');
-      sp.style.setProperty('--sz', (4 + Math.random() * 5).toFixed(1) + 'px');
+      sp.style.setProperty('--sz', (4 + Math.random() * 4).toFixed(1) + 'px');
       sp.style.setProperty('--col', palette[i % palette.length]);
       burstLayer.appendChild(sp);
       (function (el) {
-        setTimeout(function () { el.remove(); }, 620);
+        setTimeout(function () { el.remove(); }, 540);
       })(sp);
     }
   }
 
   function burstFromEl(el, e, count) {
-    if (reduce) return;
+    if (reduce || isLite) return;
     var x, y;
     if (e && typeof e.clientX === 'number' && (e.clientX !== 0 || e.clientY !== 0)) {
       x = e.clientX;
@@ -165,7 +197,7 @@
     el.classList.remove('fx-pressed');
     void el.offsetWidth;
     el.classList.add('fx-pressed');
-    setTimeout(function () { el.classList.remove('fx-pressed'); }, 450);
+    setTimeout(function () { el.classList.remove('fx-pressed'); }, 380);
   }
 
   function playStartCinema(onCovered, onDone) {
@@ -192,22 +224,22 @@
       stage.classList.remove('phase-cover');
       stage.classList.add('phase-hold');
       if (onCovered) onCovered();
-    }, 620);
+    }, 560);
 
     later(function () {
       stage.classList.remove('phase-hold');
       stage.classList.add('phase-part');
-      burst(window.innerWidth / 2, window.innerHeight / 2, 18);
-    }, 1050);
+      burst(window.innerWidth / 2, window.innerHeight / 2, 12);
+    }, 950);
 
     later(function () {
       stage.className = '';
       if (onDone) onDone();
-    }, 1800);
+    }, 1620);
   }
 
   function playNavOut(opts, targetUrl) {
-    if (reduce) {
+    if (reduce || isLite) {
       window.location.href = targetUrl;
       return;
     }
@@ -224,11 +256,11 @@
 
     later(function () {
       window.location.href = targetUrl;
-    }, 560);
+    }, 480);
   }
 
   function checkIncomingReveal() {
-    if (reduce) return;
+    if (reduce || isLite) return;
     var raw = null;
     try {
       raw = sessionStorage.getItem('fxIncoming');
@@ -246,12 +278,12 @@
     later(function () {
       stage.classList.remove('phase-hold');
       stage.classList.add('phase-part');
-      burst(window.innerWidth / 2, window.innerHeight / 2, 14);
-    }, 140);
+      burst(window.innerWidth / 2, window.innerHeight / 2, 10);
+    }, 120);
 
     later(function () {
       stage.className = '';
-    }, 900);
+    }, 780);
   }
 
   function animatePanel(panelEl, tabName) {
@@ -260,7 +292,7 @@
     items.forEach(function (item, idx) {
       item.style.setProperty('--fx-idx', idx);
     });
-    if (!reduce) {
+    if (!reduce && !isLite) {
       panelEl.classList.remove('fx-panel-enter');
       void panelEl.offsetWidth;
       panelEl.classList.add('fx-panel-enter');
@@ -333,18 +365,12 @@
   function bindInteractions() {
     ensureStartNavButton();
 
-    // Intercept internal navigation links for animated Cloud + Cyber Green HUD transitions
     document.addEventListener('click', function (e) {
       var startBtn = e.target.closest('[data-fx-start]');
       if (startBtn) {
         e.preventDefault();
-        burstFromEl(startBtn, e, 16);
+        burstFromEl(startBtn, e, 12);
         pulseElement(startBtn);
-        var introEl = document.getElementById('intro');
-        if (introEl && window.FXReplayIntro) {
-          playNavOut(getRouteMeta('index.html'), 'index.html');
-          return;
-        }
         playNavOut(getRouteMeta('index.html'), 'index.html');
         return;
       }
@@ -354,40 +380,37 @@
         var href = link.getAttribute('href') || '';
         var isBlank = link.getAttribute('target') === '_blank';
         if (isBlank || href.indexOf('.pdf') !== -1 || href.indexOf('http') === 0 || href.indexOf('mailto:') === 0) {
-          burstFromEl(link, e, 10);
+          burstFromEl(link, e, 8);
           pulseElement(link);
           return;
         }
         var meta = getRouteMeta(href);
         if (meta) {
-          // If clicking Home while already on index.html and intro is closed, smooth-scroll with burst
           var onIndex = !!document.getElementById('home');
           if (onIndex && href === 'index.html#home') {
             e.preventDefault();
-            burstFromEl(link, e, 14);
+            burstFromEl(link, e, 10);
             pulseElement(link);
             var homeEl = document.getElementById('home');
             if (homeEl) homeEl.scrollIntoView({ behavior: 'smooth' });
             return;
           }
           e.preventDefault();
-          burstFromEl(link, e, 16);
+          burstFromEl(link, e, 12);
           pulseElement(link);
           playNavOut(meta, href);
           return;
         }
       }
 
-      // Interactive press feedback for buttons, tabs, cards, chips, social links
       var interactive = e.target.closest('button, .chips li, .focus article, .stat, .project, .cert, .tech, .float-card, .email');
       if (interactive) {
-        burstFromEl(interactive, e, 10);
+        burstFromEl(interactive, e, 8);
         pulseElement(interactive);
       }
     });
   }
 
-  // Handle browser back/forward cache so stage never gets stuck
   window.addEventListener('pageshow', function (e) {
     if (e.persisted && stage) {
       clearTimers();
@@ -401,18 +424,21 @@
     pulseElement: pulseElement,
     playStartCinema: playStartCinema,
     playNavOut: playNavOut,
-    animatePanel: animatePanel
+    animatePanel: animatePanel,
+    isLite: isLite
   };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () {
-      buildStage();
-      checkIncomingReveal();
-      bindInteractions();
-    });
-  } else {
+  function onReady() {
+    if (isLite) document.body.classList.add('fx-lite');
+    optimizeMedia();
     buildStage();
     checkIncomingReveal();
     bindInteractions();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', onReady);
+  } else {
+    onReady();
   }
 })();

@@ -332,7 +332,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 
 <div id="bg" aria-hidden="true">
   <canvas id="bgcanvas"></canvas>
-  <video id="bgvideo" muted loop playsinline preload="auto"><source src="bg.mp4" type="video/mp4"></video>
+  <video id="bgvideo" muted loop playsinline preload="none"><source src="bg.mp4" type="video/mp4"></video>
   <div class="shade"></div>
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
 </div>
@@ -341,7 +341,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
   <div class="wrap">
     <div class="nav">
       <a href="index.html#home" class="brand">
-        <img src="logo.jpg" alt="FX Logo" class="brand-logo">
+        <img src="logo.jpg" alt="FX Logo" class="brand-logo" decoding="async">
         <span>M. Fadhil Aditya</span>
       </a>
       <nav aria-label="Navigasi utama">
@@ -567,11 +567,12 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
     v.addEventListener('error', function(){ v.remove(); }, true);
   }
 
-  // Interactive Particle Constellation Canvas
+  // Interactive Particle Constellation Canvas (Optimized for mobile & battery)
   var canvas = document.getElementById('bgcanvas');
-  if(canvas && !reduce){
+  var isLiteMode = window.FXMotion && window.FXMotion.isLite;
+  if(canvas && !reduce && !isLiteMode){
     var ctx = canvas.getContext('2d');
-    var w, h, particles = [];
+    var w, h, particles = [], lastBgTick = 0;
     var mouse = { x: -1000, y: -1000, radius: 140 };
 
     function resizeCanvas(){
@@ -582,21 +583,30 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 
     function initParticles(){
       particles = [];
-      var count = Math.min(Math.floor((w * h) / 18000), 55);
+      var mobile = w <= 768;
+      var maxCount = mobile ? 18 : 42;
+      var divisor = mobile ? 28000 : 20000;
+      var count = Math.min(Math.floor((w * h) / divisor), maxCount);
       for(var i = 0; i < count; i++){
         particles.push({
           x: Math.random() * w,
           y: Math.random() * h,
           vx: (Math.random() - 0.5) * 0.45,
           vy: (Math.random() - 0.5) * 0.45,
-          radius: Math.random() * 1.6 + 0.8,
+          radius: Math.random() * 1.5 + 0.8,
           alpha: Math.random() * 0.4 + 0.2
         });
       }
     }
 
-    function drawCanvas(){
+    function drawCanvas(now){
+      requestAnimationFrame(drawCanvas);
+      if(document.hidden) return;
+      if(w <= 768 && now - lastBgTick < 32) return;
+      lastBgTick = now;
+
       ctx.clearRect(0, 0, w, h);
+      var connectDist = w <= 768 ? 90 : 110;
       for(var i = 0; i < particles.length; i++){
         var p = particles[i];
         p.x += p.vx;
@@ -604,12 +614,14 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
         if(p.x < 0) p.x = w; else if(p.x > w) p.x = 0;
         if(p.y < 0) p.y = h; else if(p.y > h) p.y = 0;
 
-        var dxm = mouse.x - p.x;
-        var dym = mouse.y - p.y;
-        var distM = Math.sqrt(dxm * dxm + dym * dym);
         var pAlpha = p.alpha;
-        if(distM < mouse.radius){
-          pAlpha = Math.min(0.9, p.alpha + (1 - distM / mouse.radius) * 0.5);
+        if(mouse.x > 0){
+          var dxm = mouse.x - p.x;
+          var dym = mouse.y - p.y;
+          var distM = Math.sqrt(dxm * dxm + dym * dym);
+          if(distM < mouse.radius){
+            pAlpha = Math.min(0.9, p.alpha + (1 - distM / mouse.radius) * 0.5);
+          }
         }
 
         ctx.beginPath();
@@ -622,32 +634,33 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
           var dx = p.x - p2.x;
           var dy = p.y - p2.y;
           var dist = Math.sqrt(dx * dx + dy * dy);
-          if(dist < 110){
+          if(dist < connectDist){
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            var lineAlpha = (1 - dist / 110) * 0.18;
+            var lineAlpha = (1 - dist / connectDist) * 0.18;
             ctx.strokeStyle = 'rgba(169, 212, 255, ' + lineAlpha + ')';
             ctx.lineWidth = 0.8;
             ctx.stroke();
           }
         }
       }
-      requestAnimationFrame(drawCanvas);
     }
 
     window.addEventListener('resize', resizeCanvas);
-    window.addEventListener('mousemove', function(e){
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    });
-    window.addEventListener('mouseleave', function(){
-      mouse.x = -1000;
-      mouse.y = -1000;
-    });
+    if(window.matchMedia('(hover: hover)').matches){
+      window.addEventListener('mousemove', function(e){
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+      window.addEventListener('mouseleave', function(){
+        mouse.x = -1000;
+        mouse.y = -1000;
+      });
+    }
 
     resizeCanvas();
-    drawCanvas();
+    requestAnimationFrame(drawCanvas);
   }
 
   // 3D Tilt & Mouse Spotlight on Cards

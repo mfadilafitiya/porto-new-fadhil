@@ -807,7 +807,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 
 <div id="bg" aria-hidden="true">
   <canvas id="bgcanvas"></canvas>
-  <video id="bgvideo" muted loop playsinline preload="auto" poster="">
+  <video id="bgvideo" muted loop playsinline preload="none" poster="">
     <source src="bg.mp4" type="video/mp4">
   </video>
   <div class="shade"></div>
@@ -830,13 +830,13 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
   </div>
   <span class="in-corner tl" aria-hidden="true"></span><span class="in-corner tr" aria-hidden="true"></span>
   <span class="in-corner bl" aria-hidden="true"></span><span class="in-corner br" aria-hidden="true"></span>
-  <img class="in-logo" src="logo.jpg" alt="FX Logo">
+  <img class="in-logo" src="logo.jpg" alt="FX Logo" decoding="async">
 
   <div class="in-main">
     <div class="in-photo">
       <div class="in-ring" aria-hidden="true"></div>
       <div class="in-shape">
-        <img src="start.jpeg" alt="Foto M. Fadhil Aditya" draggable="false" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 4 4.6%22%3E%3Crect width=%224%22 height=%224.6%22 fill=%22%23201d2e%22/%3E%3Ccircle cx=%222%22 cy=%221.9%22 r=%22.7%22 fill=%22%23463f6b%22/%3E%3Cpath d=%22M.6 4.6a1.4 1.4 0 0 1 2.8 0z%22 fill=%22%23463f6b%22/%3E%3C/svg%3E'">
+        <img src="start.jpeg" alt="Foto M. Fadhil Aditya" draggable="false" decoding="async" fetchpriority="high" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 4 4.6%22%3E%3Crect width=%224%22 height=%224.6%22 fill=%22%23201d2e%22/%3E%3Ccircle cx=%222%22 cy=%221.9%22 r=%22.7%22 fill=%22%23463f6b%22/%3E%3Cpath d=%22M.6 4.6a1.4 1.4 0 0 1 2.8 0z%22 fill=%22%23463f6b%22/%3E%3C/svg%3E'">
       </div>
     </div>
     <div class="in-text">
@@ -947,7 +947,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
           <span class="card-chip">ID: FAXXI-2026</span>
         </div>
         <div class="photo-wrapper">
-          <img src="profil.jpeg" alt="Foto M. Fadhil Aditya" draggable="false" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 4 4.6%22%3E%3Crect width=%224%22 height=%224.6%22 fill=%22%23201d2e%22/%3E%3Ccircle cx=%222%22 cy=%221.9%22 r=%22.7%22 fill=%22%23463f6b%22/%3E%3Cpath d=%22M.6 4.6a1.4 1.4 0 0 1 2.8 0z%22 fill=%22%23463f6b%22/%3E%3C/svg%3E'">
+          <img src="profil.jpeg" alt="Foto M. Fadhil Aditya" draggable="false" decoding="async" onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 4 4.6%22%3E%3Crect width=%224%22 height=%224.6%22 fill=%22%23201d2e%22/%3E%3Ccircle cx=%222%22 cy=%221.9%22 r=%22.7%22 fill=%22%23463f6b%22/%3E%3Cpath d=%22M.6 4.6a1.4 1.4 0 0 1 2.8 0z%22 fill=%22%23463f6b%22/%3E%3C/svg%3E'">
           <div class="photo-overlay"></div>
         </div>
         <div class="card-info">
@@ -1055,11 +1055,12 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
     vid.addEventListener('error', function(){ vid.remove(); }, true);
   } else if(vid){ vid.remove(); }
 
-  // Interactive Particle Constellation Canvas
+  // Interactive Particle Constellation Canvas (Optimized for mobile & battery)
   var canvas = document.getElementById('bgcanvas');
-  if(canvas && !reduce){
+  var isLiteMode = window.FXMotion && window.FXMotion.isLite;
+  if(canvas && !reduce && !isLiteMode){
     var ctx = canvas.getContext('2d');
-    var w, h, particles = [];
+    var w, h, particles = [], lastBgTick = 0;
     var mouse = { x: -1000, y: -1000, radius: 140 };
 
     function resizeCanvas(){
@@ -1070,21 +1071,30 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 
     function initParticles(){
       particles = [];
-      var count = Math.min(Math.floor((w * h) / 18000), 55);
+      var mobile = w <= 768;
+      var maxCount = mobile ? 18 : 42;
+      var divisor = mobile ? 28000 : 20000;
+      var count = Math.min(Math.floor((w * h) / divisor), maxCount);
       for(var i = 0; i < count; i++){
         particles.push({
           x: Math.random() * w,
           y: Math.random() * h,
           vx: (Math.random() - 0.5) * 0.45,
           vy: (Math.random() - 0.5) * 0.45,
-          radius: Math.random() * 1.6 + 0.8,
+          radius: Math.random() * 1.5 + 0.8,
           alpha: Math.random() * 0.4 + 0.2
         });
       }
     }
 
-    function drawCanvas(){
+    function drawCanvas(now){
+      requestAnimationFrame(drawCanvas);
+      if(document.hidden || document.body.classList.contains('intro-open')) return;
+      if(w <= 768 && now - lastBgTick < 32) return;
+      lastBgTick = now;
+
       ctx.clearRect(0, 0, w, h);
+      var connectDist = w <= 768 ? 90 : 110;
       for(var i = 0; i < particles.length; i++){
         var p = particles[i];
         p.x += p.vx;
@@ -1092,13 +1102,14 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
         if(p.x < 0) p.x = w; else if(p.x > w) p.x = 0;
         if(p.y < 0) p.y = h; else if(p.y > h) p.y = 0;
 
-        // Mouse distance
-        var dxm = mouse.x - p.x;
-        var dym = mouse.y - p.y;
-        var distM = Math.sqrt(dxm * dxm + dym * dym);
         var pAlpha = p.alpha;
-        if(distM < mouse.radius){
-          pAlpha = Math.min(0.9, p.alpha + (1 - distM / mouse.radius) * 0.5);
+        if(mouse.x > 0){
+          var dxm = mouse.x - p.x;
+          var dym = mouse.y - p.y;
+          var distM = Math.sqrt(dxm * dxm + dym * dym);
+          if(distM < mouse.radius){
+            pAlpha = Math.min(0.9, p.alpha + (1 - distM / mouse.radius) * 0.5);
+          }
         }
 
         ctx.beginPath();
@@ -1106,38 +1117,38 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
         ctx.fillStyle = 'rgba(201, 189, 255, ' + pAlpha + ')';
         ctx.fill();
 
-        // Connect lines
         for(var j = i + 1; j < particles.length; j++){
           var p2 = particles[j];
           var dx = p.x - p2.x;
           var dy = p.y - p2.y;
           var dist = Math.sqrt(dx * dx + dy * dy);
-          if(dist < 110){
+          if(dist < connectDist){
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            var lineAlpha = (1 - dist / 110) * 0.18;
+            var lineAlpha = (1 - dist / connectDist) * 0.18;
             ctx.strokeStyle = 'rgba(169, 212, 255, ' + lineAlpha + ')';
             ctx.lineWidth = 0.8;
             ctx.stroke();
           }
         }
       }
-      requestAnimationFrame(drawCanvas);
     }
 
     window.addEventListener('resize', resizeCanvas);
-    window.addEventListener('mousemove', function(e){
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-    });
-    window.addEventListener('mouseleave', function(){
-      mouse.x = -1000;
-      mouse.y = -1000;
-    });
+    if(window.matchMedia('(hover: hover)').matches){
+      window.addEventListener('mousemove', function(e){
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+      window.addEventListener('mouseleave', function(){
+        mouse.x = -1000;
+        mouse.y = -1000;
+      });
+    }
 
     resizeCanvas();
-    drawCanvas();
+    requestAnimationFrame(drawCanvas);
   }
 
   // Typewriter & Role Rotator Animation
@@ -1203,21 +1214,33 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
   var auraGlow = document.querySelector('.aura-glow');
   var pCanvas = document.getElementById('floatParticles');
 
-  if(floatStage && floatCard && !reduce){
+  if(floatStage && floatCard && !reduce && !isLiteMode){
     var mouseX = 0, mouseY = 0;
     var currentX = 0, currentY = 0;
     var isHovering = false;
+    var stageInView = true;
+    var lastFloatTick = 0;
 
-    // Interactive Floating Constellation Stardust System
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(entries){
+        stageInView = entries[0] ? entries[0].isIntersecting : true;
+      }, { threshold: 0.01 }).observe(floatStage);
+    }
+
+    // Interactive Floating Constellation Stardust System (Zero shadowBlur for 60fps mobile)
     var pCtx = pCanvas ? pCanvas.getContext('2d') : null;
     var pWidth = 0, pHeight = 0;
     var particles = [];
-    var PARTICLE_COUNT = 32;
+    var PARTICLE_COUNT = window.innerWidth <= 768 ? 14 : 24;
+
+    function getPCanvasDpr(){
+      return window.innerWidth <= 768 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+    }
 
     function resizePCanvas(){
       if(!pCanvas) return;
       var rect = floatStage.getBoundingClientRect();
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var dpr = getPCanvasDpr();
       pWidth = pCanvas.width = (rect.width * 1.25) * dpr;
       pHeight = pCanvas.height = (rect.height * 1.25) * dpr;
     }
@@ -1236,7 +1259,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
           pulse: Math.random() * 6.28,
           pulseSpeed: Math.random() * 0.02 + 0.015,
           depth: Math.random() * 1.6 + 0.4,
-          color: i % 3 === 0 ? 'rgba(201, 189, 255,' : (i % 3 === 1 ? 'rgba(159, 232, 210,' : 'rgba(255, 205, 184,')
+          color: i % 3 === 0 ? 'rgba(201, 189, 255,' : (i % 3 === 1 ? 'rgba(220, 224, 235,' : 'rgba(255, 205, 184,')
         });
       }
     }
@@ -1244,7 +1267,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
     function renderParticles(){
       if(!pCtx || !pWidth || !pHeight) return;
       pCtx.clearRect(0, 0, pWidth, pHeight);
-      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var dpr = getPCanvasDpr();
 
       for(var i = 0; i < particles.length; i++){
         var p = particles[i];
@@ -1263,8 +1286,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
         pCtx.beginPath();
         pCtx.arc(p.x, p.y, p.r * dpr, 0, Math.PI * 2);
         pCtx.fillStyle = p.color + dynamicAlpha + ')';
-        pCtx.shadowBlur = 6 * dpr;
-        pCtx.shadowColor = p.color + '0.7)';
         pCtx.fill();
       }
 
@@ -1331,13 +1352,17 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
     }
 
     // Smooth Lerp Animation Loop with Integrated Zero-G Organic Float
-    function parallaxLoop(){
+    function parallaxLoop(now){
+      requestAnimationFrame(parallaxLoop);
+      if(document.hidden || !stageInView || document.body.classList.contains('intro-open')) return;
+      if(window.innerWidth <= 768 && now - lastFloatTick < 32) return;
+      lastFloatTick = now;
+
       currentX += (mouseX - currentX) * 0.08;
       currentY += (mouseY - currentY) * 0.08;
 
-      var time = performance.now() * 0.0016;
+      var time = now * 0.0016;
 
-      // Organic zero-gravity levitation multi-sine harmonics
       var floatOffset = Math.sin(time) * 11 + Math.sin(time * 0.6) * 4;
       var floatRotZ = Math.sin(time * 0.8) * 1.2;
 
@@ -1359,7 +1384,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
         var speed = parseFloat(badge.dataset.speed) || 1.2;
         var bx = currentX * 32 * speed;
         var by = currentY * 32 * speed;
-        // Individual differential floating wave for each satellite
         var badgeWaveY = Math.sin(time * 1.1 + idx * 1.57) * 9;
         var badgeWaveX = Math.cos(time * 0.9 + idx * 1.3) * 4;
         var bRot = Math.sin(time * 0.8 + idx * 1.2) * 2;
@@ -1367,8 +1391,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
       });
 
       if(pCanvas) renderParticles();
-
-      requestAnimationFrame(parallaxLoop);
     }
     requestAnimationFrame(parallaxLoop);
   }
