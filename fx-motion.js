@@ -1,0 +1,418 @@
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var burstLayer = null;
+  var stage = null;
+  var els = {};
+  var activeTimer = [];
+
+  function clearTimers() {
+    while (activeTimer.length) clearTimeout(activeTimer.pop());
+  }
+
+  function later(fn, ms) {
+    var id = setTimeout(fn, ms);
+    activeTimer.push(id);
+    return id;
+  }
+
+  function buildStage() {
+    if (stage) return;
+
+    burstLayer = document.createElement('div');
+    burstLayer.id = 'fx-burst-layer';
+    burstLayer.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(burstLayer);
+
+    stage = document.createElement('div');
+    stage.id = 'fx-stage';
+    stage.setAttribute('aria-hidden', 'true');
+
+    stage.innerHTML =
+      '<div class="fx-backdrop"></div>' +
+      '<div class="fx-energy-ring"></div>' +
+      '<div class="fx-cloud-bank fx-cloud-left">' +
+        '<svg viewBox="0 0 800 900" preserveAspectRatio="none">' +
+          '<defs>' +
+            '<linearGradient id="fxCloudMidL" x1="0" y1="0" x2="1" y2="1">' +
+              '<stop offset="0%" stop-color="#6b34d9"/>' +
+              '<stop offset="65%" stop-color="#3f1a82"/>' +
+              '<stop offset="100%" stop-color="#1e0d42"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="fxCloudHiL" x1="0" y1="0" x2="1" y2="0.5">' +
+              '<stop offset="0%" stop-color="#c9bdff"/>' +
+              '<stop offset="100%" stop-color="#8a5cf6"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<path d="M-60,-40 L360,-40 C430,20 470,95 435,175 C515,210 565,305 510,400 C595,455 620,575 545,670 C625,730 640,840 595,940 L-60,940 Z" fill="url(#fxCloudMidL)"/>' +
+          '<path d="M350,-10 C425,45 455,115 418,185 C488,225 530,305 478,395 C555,445 582,555 512,648 C582,705 595,820 555,920 L485,920 C525,820 508,715 445,658 C515,565 495,460 422,405 C470,315 435,235 368,195 C405,120 375,55 315,5 Z" fill="url(#fxCloudHiL)" opacity="0.55"/>' +
+          '<path d="M-60,460 C40,420 140,440 205,505 C285,480 390,520 430,610 C505,635 555,720 515,820 C545,860 565,905 565,940 L-60,940 Z" fill="#170b33"/>' +
+          '<path d="M-60,640 C40,605 145,635 190,710 C275,685 370,730 395,825 C445,845 480,895 490,940 L-60,940 Z" fill="#0f091f"/>' +
+        '</svg>' +
+      '</div>' +
+      '<div class="fx-cloud-bank fx-cloud-right">' +
+        '<svg viewBox="0 0 800 900" preserveAspectRatio="none">' +
+          '<defs>' +
+            '<linearGradient id="fxCloudMidR" x1="1" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#6b34d9"/>' +
+              '<stop offset="65%" stop-color="#3f1a82"/>' +
+              '<stop offset="100%" stop-color="#1e0d42"/>' +
+            '</linearGradient>' +
+            '<linearGradient id="fxCloudHiR" x1="1" y1="0" x2="0" y2="0.5">' +
+              '<stop offset="0%" stop-color="#c9bdff"/>' +
+              '<stop offset="100%" stop-color="#8a5cf6"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          '<path d="M860,-40 L440,-40 C370,20 330,95 365,175 C285,210 235,305 290,400 C205,455 180,575 255,670 C175,730 160,840 205,940 L860,940 Z" fill="url(#fxCloudMidR)"/>' +
+          '<path d="M450,-10 C375,45 345,115 382,185 C312,225 270,305 322,395 C245,445 218,555 288,648 C218,705 205,820 245,920 L315,920 C275,820 292,715 355,658 C285,565 305,460 378,405 C330,315 365,235 432,195 C395,120 425,55 485,5 Z" fill="url(#fxCloudHiR)" opacity="0.55"/>' +
+          '<path d="M860,460 C760,420 660,440 595,505 C515,480 410,520 370,610 C295,635 245,720 285,820 C255,860 235,905 235,940 L860,940 Z" fill="#170b33"/>' +
+          '<path d="M860,640 C760,605 655,635 610,710 C525,685 430,730 405,825 C355,845 320,895 310,940 L860,940 Z" fill="#0f091f"/>' +
+        '</svg>' +
+      '</div>' +
+      '<div class="fx-wind-wrap">' +
+        '<svg viewBox="0 0 1440 900" preserveAspectRatio="none">' +
+          '<path class="fx-wind-path" d="M-80,310 C240,210 560,240 820,340 C1060,430 1240,420 1520,350" fill="none" stroke="#d8c8ff" stroke-width="10" stroke-linecap="round" opacity="0.72"/>' +
+          '<path class="fx-wind-path" d="M-60,460 C260,365 540,425 760,495 C980,565 1230,525 1520,440" fill="none" stroke="#eef0f5" stroke-width="6" stroke-linecap="round" opacity="0.75"/>' +
+          '<path class="fx-wind-path" d="M120,175 C420,95 690,145 940,195 C1150,235 1320,195 1500,150" fill="none" stroke="#c9bdff" stroke-width="5" stroke-linecap="round" opacity="0.55"/>' +
+          '<path class="fx-wind-path" d="M-40,710 C320,640 690,670 1050,740 C1240,775 1380,740 1520,695" fill="none" stroke="#b8becb" stroke-width="4" stroke-linecap="round" opacity="0.65"/>' +
+        '</svg>' +
+      '</div>' +
+      '<div class="fx-hud-center">' +
+        '<div class="fx-hud-row">' +
+          '<div class="fx-hud-avatar"><img id="fxHudImg" src="start.jpeg" alt="Fadhil"></div>' +
+          '<div class="fx-hud-banner">' +
+            '<div class="fx-cyber-heading" id="fxHudTitle">FADHIL // START</div>' +
+            '<div class="fx-chrome-bar">' +
+              '<span class="fx-bar-label" id="fxHudLabel">FULLSTACK PORTFOLIO 2026</span>' +
+              '<span class="fx-bar-pill" id="fxHudBadge">SYSTEM ONLINE</span>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="fx-hud-subline" id="fxHudSub"><span>⚡</span><b>MEMUAT TAMPILAN...</b><span>⚡</span></div>' +
+      '</div>';
+
+    document.body.appendChild(stage);
+    els.img = document.getElementById('fxHudImg');
+    els.title = document.getElementById('fxHudTitle');
+    els.label = document.getElementById('fxHudLabel');
+    els.badge = document.getElementById('fxHudBadge');
+    els.sub = document.getElementById('fxHudSub');
+  }
+
+  function setStageContent(opts) {
+    if (!stage) buildStage();
+    opts = opts || {};
+    if (els.img) {
+      els.img.src = opts.image || 'start.jpeg';
+      els.img.onerror = function () { this.onerror = null; this.src = 'logo.jpg'; };
+    }
+    if (els.title) els.title.textContent = opts.title || 'FADHIL // START';
+    if (els.label) els.label.textContent = opts.label || 'FULLSTACK PORTFOLIO 2026';
+    if (els.badge) els.badge.textContent = opts.badge || 'SYSTEM ONLINE';
+    if (els.sub) {
+      els.sub.innerHTML = '<span>⚡</span><b>' + (opts.subline || 'MEMUAT TAMPILAN...') + '</b><span>⚡</span>';
+    }
+  }
+
+  function burst(x, y, count) {
+    if (reduce) return;
+    if (!burstLayer) buildStage();
+    var ripple = document.createElement('span');
+    ripple.className = 'fx-ripple';
+    ripple.style.left = x + 'px';
+    ripple.style.top = y + 'px';
+    burstLayer.appendChild(ripple);
+    setTimeout(function () { ripple.remove(); }, 600);
+
+    var n = count || 12;
+    var palette = ['#ffffff', '#d4d8e2', '#9ca3b4', '#c9bdff'];
+    for (var i = 0; i < n; i++) {
+      var sp = document.createElement('span');
+      sp.className = 'fx-spark';
+      var angle = (Math.PI * 2 * i) / n + (Math.random() - 0.5) * 0.45;
+      var dist = 36 + Math.random() * 68;
+      sp.style.left = x + 'px';
+      sp.style.top = y + 'px';
+      sp.style.setProperty('--tx', (Math.cos(angle) * dist).toFixed(1) + 'px');
+      sp.style.setProperty('--ty', (Math.sin(angle) * dist).toFixed(1) + 'px');
+      sp.style.setProperty('--sz', (4 + Math.random() * 5).toFixed(1) + 'px');
+      sp.style.setProperty('--col', palette[i % palette.length]);
+      burstLayer.appendChild(sp);
+      (function (el) {
+        setTimeout(function () { el.remove(); }, 620);
+      })(sp);
+    }
+  }
+
+  function burstFromEl(el, e, count) {
+    if (reduce) return;
+    var x, y;
+    if (e && typeof e.clientX === 'number' && (e.clientX !== 0 || e.clientY !== 0)) {
+      x = e.clientX;
+      y = e.clientY;
+    } else if (el && el.getBoundingClientRect) {
+      var r = el.getBoundingClientRect();
+      x = r.left + r.width / 2;
+      y = r.top + r.height / 2;
+    } else {
+      x = window.innerWidth / 2;
+      y = window.innerHeight / 2;
+    }
+    burst(x, y, count);
+  }
+
+  function pulseElement(el) {
+    if (!el || reduce) return;
+    el.classList.remove('fx-pressed');
+    void el.offsetWidth;
+    el.classList.add('fx-pressed');
+    setTimeout(function () { el.classList.remove('fx-pressed'); }, 450);
+  }
+
+  function playStartCinema(onCovered, onDone) {
+    if (reduce) {
+      if (onCovered) onCovered();
+      if (onDone) onDone();
+      return;
+    }
+    clearTimers();
+    buildStage();
+    setStageContent({
+      title: 'FADHIL // START',
+      label: 'FULLSTACK DEVELOPER',
+      badge: 'PORTFOLIO 2026',
+      subline: 'MEMBUKA HALAMAN HOME...',
+      image: 'start.jpeg'
+    });
+
+    stage.className = 'active';
+    void stage.offsetWidth;
+    stage.classList.add('phase-cover');
+
+    later(function () {
+      stage.classList.remove('phase-cover');
+      stage.classList.add('phase-hold');
+      if (onCovered) onCovered();
+    }, 620);
+
+    later(function () {
+      stage.classList.remove('phase-hold');
+      stage.classList.add('phase-part');
+      burst(window.innerWidth / 2, window.innerHeight / 2, 18);
+    }, 1050);
+
+    later(function () {
+      stage.className = '';
+      if (onDone) onDone();
+    }, 1800);
+  }
+
+  function playNavOut(opts, targetUrl) {
+    if (reduce) {
+      window.location.href = targetUrl;
+      return;
+    }
+    clearTimers();
+    buildStage();
+    setStageContent(opts);
+    try {
+      sessionStorage.setItem('fxIncoming', JSON.stringify(opts || {}));
+    } catch (e) {}
+
+    stage.className = 'active';
+    void stage.offsetWidth;
+    stage.classList.add('phase-cover');
+
+    later(function () {
+      window.location.href = targetUrl;
+    }, 560);
+  }
+
+  function checkIncomingReveal() {
+    if (reduce) return;
+    var raw = null;
+    try {
+      raw = sessionStorage.getItem('fxIncoming');
+      sessionStorage.removeItem('fxIncoming');
+    } catch (e) {}
+    if (!raw) return;
+
+    var opts = {};
+    try { opts = JSON.parse(raw) || {}; } catch (e) {}
+    buildStage();
+    setStageContent(opts);
+    stage.className = 'active phase-hold';
+    void stage.offsetWidth;
+
+    later(function () {
+      stage.classList.remove('phase-hold');
+      stage.classList.add('phase-part');
+      burst(window.innerWidth / 2, window.innerHeight / 2, 14);
+    }, 140);
+
+    later(function () {
+      stage.className = '';
+    }, 900);
+  }
+
+  function animatePanel(panelEl, tabName) {
+    if (!panelEl) return;
+    var items = panelEl.querySelectorAll('.project, .cert, .tech, .stack-group');
+    items.forEach(function (item, idx) {
+      item.style.setProperty('--fx-idx', idx);
+    });
+    if (!reduce) {
+      panelEl.classList.remove('fx-panel-enter');
+      void panelEl.offsetWidth;
+      panelEl.classList.add('fx-panel-enter');
+    }
+    var statusText = document.getElementById('fxTabStatusText');
+    if (statusText) {
+      var map = {
+        projects: 'MODE // PROYEK UNGGULAN',
+        certificates: 'MODE // SERTIFIKAT RESMI',
+        techstack: 'MODE // FULLSTACK TECH STACK'
+      };
+      statusText.textContent = map[tabName] || 'MODE // PORTFOLIO';
+    }
+  }
+
+  function getRouteMeta(href) {
+    if (!href) return null;
+    if (href.indexOf('portfolio.html') !== -1) {
+      return {
+        title: 'PORTFOLIO // ARCHIVE',
+        label: 'PROYEK · SERTIFIKAT · TECH STACK',
+        badge: 'EXPLORE WORK',
+        subline: 'MEMBUKA HALAMAN PORTFOLIO...',
+        image: 'profil.jpeg'
+      };
+    }
+    if (href.indexOf('contact.html') !== -1) {
+      return {
+        title: 'CONTACT // CONNECT',
+        label: 'KOLABORASI & PENAWARAN PROYEK',
+        badge: 'SIAP TERHUBUNG',
+        subline: 'MEMBUKA HALAMAN CONTACT...',
+        image: 'logo.jpg'
+      };
+    }
+    if (href.indexOf('index.html#home') !== -1) {
+      return {
+        title: 'HOME // OVERVIEW',
+        label: 'M. FADHIL ADITYA · FULLSTACK',
+        badge: 'HOME READY',
+        subline: 'KEMBALI KE HALAMAN HOME...',
+        image: 'start.jpeg'
+      };
+    }
+    if (href === 'index.html' || href.indexOf('index.html?') !== -1) {
+      return {
+        title: 'SYSTEM // START',
+        label: 'LAYAR PEMBUKA INTERAKTIF',
+        badge: 'REPLAY START',
+        subline: 'MEMBUKA LAYAR START...',
+        image: 'start.jpeg'
+      };
+    }
+    return null;
+  }
+
+  function ensureStartNavButton() {
+    var navUl = document.querySelector('header nav ul');
+    if (!navUl || navUl.querySelector('[data-fx-start]')) return;
+    var li = document.createElement('li');
+    var a = document.createElement('a');
+    a.href = 'index.html';
+    a.className = 'fx-nav-start';
+    a.setAttribute('data-fx-start', '1');
+    a.textContent = '▶ Start';
+    li.appendChild(a);
+    navUl.insertBefore(li, navUl.firstChild);
+  }
+
+  function bindInteractions() {
+    ensureStartNavButton();
+
+    // Intercept internal navigation links for animated Cloud + Cyber Green HUD transitions
+    document.addEventListener('click', function (e) {
+      var startBtn = e.target.closest('[data-fx-start]');
+      if (startBtn) {
+        e.preventDefault();
+        burstFromEl(startBtn, e, 16);
+        pulseElement(startBtn);
+        var introEl = document.getElementById('intro');
+        if (introEl && window.FXReplayIntro) {
+          playNavOut(getRouteMeta('index.html'), 'index.html');
+          return;
+        }
+        playNavOut(getRouteMeta('index.html'), 'index.html');
+        return;
+      }
+
+      var link = e.target.closest('a[href]');
+      if (link) {
+        var href = link.getAttribute('href') || '';
+        var isBlank = link.getAttribute('target') === '_blank';
+        if (isBlank || href.indexOf('.pdf') !== -1 || href.indexOf('http') === 0 || href.indexOf('mailto:') === 0) {
+          burstFromEl(link, e, 10);
+          pulseElement(link);
+          return;
+        }
+        var meta = getRouteMeta(href);
+        if (meta) {
+          // If clicking Home while already on index.html and intro is closed, smooth-scroll with burst
+          var onIndex = !!document.getElementById('home');
+          if (onIndex && href === 'index.html#home') {
+            e.preventDefault();
+            burstFromEl(link, e, 14);
+            pulseElement(link);
+            var homeEl = document.getElementById('home');
+            if (homeEl) homeEl.scrollIntoView({ behavior: 'smooth' });
+            return;
+          }
+          e.preventDefault();
+          burstFromEl(link, e, 16);
+          pulseElement(link);
+          playNavOut(meta, href);
+          return;
+        }
+      }
+
+      // Interactive press feedback for buttons, tabs, cards, chips, social links
+      var interactive = e.target.closest('button, .chips li, .focus article, .stat, .project, .cert, .tech, .float-card, .email');
+      if (interactive) {
+        burstFromEl(interactive, e, 10);
+        pulseElement(interactive);
+      }
+    });
+  }
+
+  // Handle browser back/forward cache so stage never gets stuck
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted && stage) {
+      clearTimers();
+      stage.className = '';
+    }
+  });
+
+  window.FXMotion = {
+    burst: burst,
+    burstFromEl: burstFromEl,
+    pulseElement: pulseElement,
+    playStartCinema: playStartCinema,
+    playNavOut: playNavOut,
+    animatePanel: animatePanel
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      buildStage();
+      checkIncomingReveal();
+      bindInteractions();
+    });
+  } else {
+    buildStage();
+    checkIncomingReveal();
+    bindInteractions();
+  }
+})();

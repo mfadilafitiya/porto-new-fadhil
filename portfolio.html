@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fx-theme.css">
 <style>
 :root{
   --bg:#0f0e17;--bg-2:rgba(32,29,46,.65);--bg-card:rgba(26,23,38,.78);--line:rgba(255,255,255,.12);
@@ -339,13 +340,14 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 <header>
   <div class="wrap">
     <div class="nav">
-      <a href="index.html" class="brand">
+      <a href="index.html#home" class="brand">
         <img src="logo.jpg" alt="FX Logo" class="brand-logo">
         <span>M. Fadhil Aditya</span>
       </a>
       <nav aria-label="Navigasi utama">
         <ul>
-          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html" class="fx-nav-start" data-fx-start="1">▶ Start</a></li>
+          <li><a href="index.html#home">Home</a></li>
           <li><a href="portfolio.html" aria-current="page">Portfolio</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -369,6 +371,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
       <button role="tab" id="t-certificates" aria-controls="p-certificates" aria-selected="false" tabindex="-1">Sertifikat</button>
       <button role="tab" id="t-techstack" aria-controls="p-techstack" aria-selected="false" tabindex="-1">Tech stack</button>
     </div>
+    <span class="fx-halftone-badge fx-tab-status"><span class="fx-pulse-dot"></span><span id="fxTabStatusText">MODE // PROYEK UNGGULAN</span></span>
 
     <!-- Proyek -->
     <div class="panel grid" id="p-projects" role="tabpanel" aria-labelledby="t-projects">
@@ -550,6 +553,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
   </div>
 </footer>
 
+<script src="fx-motion.js"></script>
 <script>
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -681,14 +685,17 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
   }
 
   function select(name, focus){
+    var activePanel = null;
     tabs.forEach(function(b){
       var on = b.id === 't-' + name;
       b.setAttribute('aria-selected', on);
       b.tabIndex = on ? 0 : -1;
       var panel = document.getElementById(b.getAttribute('aria-controls'));
       if(panel) panel.hidden = !on;
+      if(on) activePanel = panel;
       if(on && focus) b.focus();
     });
+    if(activePanel && window.FXMotion) window.FXMotion.animatePanel(activePanel, name);
     requestAnimationFrame(movePill);
     try{ history.replaceState(null,'','#'+name); }catch(e){}
   }
