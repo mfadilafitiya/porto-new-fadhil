@@ -557,49 +557,11 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
     <div class="reviews-grid-layout">
       <div class="card review-form-card">
         <h3>Tulis Tanggapan</h3>
-        <p class="rv-sub">Login terlebih dahulu agar ulasan Anda terverifikasi dan tampil di papan ini &amp; halaman Home.</p>
-
-        <!-- Auth Gate (Wajib Login Google / GitHub) -->
-        <div class="rv-auth-box" id="rvAuthGate">
-          <span class="rv-auth-badge">🔒 Verifikasi Akun Diperlukan</span>
-          <p id="rvAuthDesc">Masuk menggunakan akun <strong>Google</strong> atau <strong>GitHub</strong> Anda untuk menulis komentar atau ulasan.</p>
-          <div class="rv-oauth-btns">
-            <button type="button" class="rv-oauth-btn google" id="rvGoogleLogin">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path fill="#EA4335" d="M12 10.2v3.9h5.5c-.24 1.25-.96 2.31-2.04 3.02l3.3 2.56c1.92-1.77 3.04-4.38 3.04-7.48 0-.72-.06-1.41-.19-2.08H12z"/>
-                <path fill="#34A853" d="M12 22c2.75 0 5.05-.91 6.74-2.47l-3.3-2.56c-.91.61-2.08.98-3.44.98-2.64 0-4.88-1.78-5.68-4.18H2.92v2.63C4.6 19.74 8.03 22 12 22z"/>
-                <path fill="#FBBC05" d="M6.32 13.77A5.98 5.98 0 0 1 6 12c0-.61.11-1.21.32-1.77V7.6H2.92A9.98 9.98 0 0 0 2 12c0 1.61.39 3.13 1.07 4.4l3.25-2.63z"/>
-                <path fill="#4285F4" d="M12 6.05c1.5 0 2.84.52 3.9 1.53l2.92-2.92C17.04 2.99 14.74 2 12 2 8.03 2 4.6 4.26 2.92 7.6l3.4 2.63C7.12 7.83 9.36 6.05 12 6.05z"/>
-              </svg>
-              <span>Masuk dengan Google</span>
-            </button>
-            <button type="button" class="rv-oauth-btn github" id="rvGithubLogin">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2z"/>
-              </svg>
-              <span>Masuk dengan GitHub</span>
-            </button>
-          </div>
-          <div class="rv-auth-error" id="rvAuthError" hidden></div>
-          <p class="rv-auth-note">Aman via OAuth resmi · Hanya nama &amp; foto profil publik yang digunakan.</p>
-        </div>
-
-        <!-- Bar Profil Saat Sudah Login -->
-        <div class="rv-user-bar" id="rvUserBar" hidden>
-          <div class="rv-user-info">
-            <div class="rv-user-avatar" id="rvUserAvatar">U</div>
-            <div class="rv-user-meta">
-              <b id="rvUserName">Pengguna</b>
-              <span id="rvUserProvider">Terverifikasi</span>
-            </div>
-          </div>
-          <button type="button" class="rv-logout-btn" id="rvLogoutBtn">Keluar</button>
-        </div>
-
-        <form id="reviewForm" hidden>
+        <p class="rv-sub">Ulasan Anda akan langsung tampil di papan ini &amp; halaman Home.</p>
+        <form id="reviewForm">
           <div class="field">
-            <label for="rvName">Nama Tampilan</label>
-            <input id="rvName" type="text" maxlength="40" placeholder="Nama dari akun Anda" required>
+            <label for="rvName">Nama / Panggilan</label>
+            <input id="rvName" type="text" maxlength="40" placeholder="Contoh: Rafi Pratama" required>
           </div>
           <div class="field">
             <label for="rvRole">Peran / Nama Proyek <small style="color:var(--muted);font-weight:500">(opsional)</small></label>
@@ -655,7 +617,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/js/fx-motion.js"></script>
 <script>
 (function(){
@@ -866,7 +827,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
     });
   });
 
-  // Client Reviews / Tanggapan Kerja Sama System (Wajib Login Google / GitHub via Supabase Auth)
+  // Client Reviews / Tanggapan Kerja Sama System (Global via Shared FXReviews)
   (function initReviews(){
     var reviewForm = document.getElementById('reviewForm');
     var feed = document.getElementById('reviewsFeed');
@@ -880,18 +841,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
     var msgInput = document.getElementById('rvMessage');
     var charCount = document.getElementById('rvCharCount');
     var submitBtn = document.getElementById('rvSubmit');
-    var nameInput = document.getElementById('rvName');
-
-    var authGate = document.getElementById('rvAuthGate');
-    var authErrorEl = document.getElementById('rvAuthError');
-    var googleBtn = document.getElementById('rvGoogleLogin');
-    var githubBtn = document.getElementById('rvGithubLogin');
-    var userBar = document.getElementById('rvUserBar');
-    var userAvatar = document.getElementById('rvUserAvatar');
-    var userName = document.getElementById('rvUserName');
-    var userProvider = document.getElementById('rvUserProvider');
-    var logoutBtn = document.getElementById('rvLogoutBtn');
-
     if(!reviewForm || !feed || !window.FXReviews) return;
 
     var selectedCat = 'Kolaborasi Proyek';
@@ -899,7 +848,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
     var activeFilter = 'all';
     var reviewsCache = window.FXReviews.loadCache();
     var isLoading = true;
-    var currentProfile = null;
     var ratingTextMap = {
       1: 'Kurang (1/5)',
       2: 'Cukup (2/5)',
@@ -907,98 +855,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
       4: 'Puas (4/5)',
       5: 'Sangat Puas (5/5)'
     };
-
-    function showAuthError(msg){
-      if(!authErrorEl) return;
-      if(!msg){
-        authErrorEl.hidden = true;
-        authErrorEl.textContent = '';
-        return;
-      }
-      authErrorEl.textContent = msg;
-      authErrorEl.hidden = false;
-    }
-
-    function applySession(session){
-      var profile = window.FXReviews.getUserProfile(session);
-      currentProfile = profile;
-      if(profile){
-        if(authGate) authGate.hidden = true;
-        if(userBar) userBar.hidden = false;
-        reviewForm.hidden = false;
-        showAuthError('');
-
-        if(userName) userName.textContent = profile.name;
-        if(userProvider){
-          var provName = profile.provider === 'google' ? 'Google' : (profile.provider === 'github' ? 'GitHub' : 'OAuth');
-          userProvider.textContent = 'Login via ' + provName + (profile.handle ? ' · ' + profile.handle : '');
-        }
-        if(userAvatar){
-          userAvatar.innerHTML = '';
-          if(profile.avatarUrl && /^https?:\/\//i.test(profile.avatarUrl)){
-            var img = document.createElement('img');
-            img.src = profile.avatarUrl;
-            img.alt = profile.name;
-            img.referrerPolicy = 'no-referrer';
-            img.onerror = function(){ userAvatar.textContent = profile.name.slice(0, 2).toUpperCase(); };
-            userAvatar.appendChild(img);
-          } else {
-            userAvatar.textContent = profile.name.slice(0, 2).toUpperCase();
-          }
-        }
-        if(nameInput && !nameInput.value.trim()){
-          nameInput.value = profile.name;
-        }
-      } else {
-        if(authGate) authGate.hidden = false;
-        if(userBar) userBar.hidden = true;
-        reviewForm.hidden = true;
-      }
-    }
-
-    function handleOAuthLogin(provider, btn){
-      showAuthError('');
-      var origHtml = btn.innerHTML;
-      if(googleBtn) googleBtn.disabled = true;
-      if(githubBtn) githubBtn.disabled = true;
-      btn.querySelector('span').textContent = 'Menghubungkan...';
-
-      window.FXReviews.signInWithProvider(provider).catch(function(err){
-        var errMsg = (err && err.message) ? err.message : 'Gagal memulai login OAuth.';
-        if(errMsg.toLowerCase().indexOf('not enabled') !== -1 || errMsg.toLowerCase().indexOf('unsupported provider') !== -1){
-          errMsg = 'Provider ' + (provider === 'google' ? 'Google' : 'GitHub') + ' belum diaktifkan di Dashboard Supabase (Authentication → Providers).';
-        }
-        showAuthError(errMsg);
-        if(googleBtn) googleBtn.disabled = false;
-        if(githubBtn) githubBtn.disabled = false;
-        btn.innerHTML = origHtml;
-      });
-    }
-
-    if(googleBtn){
-      googleBtn.addEventListener('click', function(){ handleOAuthLogin('google', googleBtn); });
-    }
-    if(githubBtn){
-      githubBtn.addEventListener('click', function(){ handleOAuthLogin('github', githubBtn); });
-    }
-    if(logoutBtn){
-      logoutBtn.addEventListener('click', function(){
-        logoutBtn.disabled = true;
-        window.FXReviews.signOut().then(function(){
-          if(nameInput) nameInput.value = '';
-          applySession(null);
-          showToast('Berhasil Keluar', 'Anda telah keluar dari sesi komentar.', '👋', false);
-        }).catch(function(){
-          showToast('Gagal Keluar', 'Silakan coba lagi.', '⚠️', true);
-        }).finally(function(){
-          logoutBtn.disabled = false;
-        });
-      });
-    }
-
-    if(window.location.protocol === 'file:'){
-      showAuthError('Info QA: Login Google & GitHub memerlukan website dibuka via http://localhost (misal Live Server) atau domain live https://, bukan file:// langsung.');
-    }
 
     function syncUI(){
       var s = window.FXReviews.computeSummary(reviewsCache);
@@ -1078,7 +934,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 
     reviewForm.addEventListener('submit', function(e){
       e.preventDefault();
-      var nameVal = nameInput ? nameInput.value.trim() : '';
+      var nameVal = document.getElementById('rvName').value.trim();
       var roleVal = document.getElementById('rvRole').value.trim();
       var msgVal = msgInput.value.trim();
       if(!nameVal || !msgVal) return;
@@ -1097,9 +953,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
       window.FXReviews.postReview(payload).then(function(inserted){
         var newRow = (Array.isArray(inserted) && inserted[0]) ? inserted[0] : Object.assign({
           id: Date.now(),
-          created_at: new Date().toISOString(),
-          avatar_url: currentProfile ? currentProfile.avatarUrl : '',
-          auth_provider: currentProfile ? currentProfile.provider : ''
+          created_at: new Date().toISOString()
         }, payload);
 
         reviewsCache.unshift(newRow);
@@ -1114,12 +968,11 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 
         syncUI();
         reviewForm.reset();
-        if(nameInput && currentProfile) nameInput.value = currentProfile.name;
         selectedRating = 5;
         paintStars(5);
         if(charCount) charCount.textContent = '0 / 320';
         if(window.FXMotion) window.FXMotion.burstFromEl(submitBtn, null, 18);
-        showToast('Tanggapan Terkirim!', 'Terima kasih, ulasan terverifikasi Anda sekarang tampil secara global.', '⭐', false);
+        showToast('Tanggapan Terkirim!', 'Terima kasih, ulasan Anda sekarang sudah tampil secara global.', '⭐', false);
         feed.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 
         try {
@@ -1130,7 +983,6 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
           copyData.append('role', payload.role || '-');
           copyData.append('category', payload.category);
           copyData.append('rating', payload.rating + ' / 5');
-          copyData.append('provider', currentProfile ? currentProfile.provider : '-');
           copyData.append('message', payload.message);
           fetch('https://formsubmit.co/ajax/dhillditya@gmail.com', {
             method: 'POST',
@@ -1138,40 +990,12 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
             headers: { 'Accept': 'application/json' }
           }).catch(function(){});
         } catch(err){}
-      }).catch(function(err){
-        if(err && err.message === 'AUTH_REQUIRED'){
-          applySession(null);
-          showToast('Login Diperlukan', 'Silakan login dengan Google atau GitHub terlebih dahulu.', '🔒', true);
-        } else {
-          showToast('Gagal Menyimpan Ulasan', 'Pastikan Anda sudah login dan koneksi internet aktif.', '⚠️', true);
-        }
+      }).catch(function(){
+        showToast('Gagal Menyimpan Ulasan', 'Pastikan koneksi internet aktif dan coba lagi.', '⚠️', true);
       }).finally(function(){
         submitBtn.disabled = false;
         submitBtn.textContent = 'Kirim Tanggapan';
       });
-    });
-
-    // Cek sesi login saat halaman dibuka / kembali dari redirect OAuth
-    var hadOAuthCallback = window.location.search.indexOf('code=') !== -1 || window.location.hash.indexOf('access_token=') !== -1;
-    window.FXReviews.getSession().then(function(session){
-      applySession(session);
-      if(hadOAuthCallback && session){
-        try {
-          window.history.replaceState({}, document.title, window.location.pathname + '#reviews');
-        } catch(e){}
-        var revSec = document.getElementById('reviews');
-        if(revSec) setTimeout(function(){ revSec.scrollIntoView({ behavior: 'smooth' }); }, 150);
-      }
-    }).catch(function(){
-      applySession(null);
-    });
-
-    window.FXReviews.onAuthChange(function(event, session){
-      applySession(session);
-      if(event === 'SIGNED_IN' && session && hadOAuthCallback){
-        hadOAuthCallback = false;
-        showToast('Login Berhasil!', 'Akun Anda terverifikasi. Silakan tulis tanggapan.', '✨', false);
-      }
     });
 
     paintStars(selectedRating);
