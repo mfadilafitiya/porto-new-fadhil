@@ -482,10 +482,90 @@
     isLite: isLite
   };
 
-  // Shared Global Reviews Engine (Supabase + Offline Cache)
-  var RV_URL = 'https://ywolfubnkpgibyxfmzpu.supabase.co/rest/v1/reviews';
+  // Shared Global Reviews & OAuth Engine (Supabase Auth + REST + Offline Cache)
+  var SB_BASE = 'https://ywolfubnkpgibyxfmzpu.supabase.co';
+  var RV_URL = SB_BASE + '/rest/v1/reviews';
   var RV_KEY = 'sb_publishable_Cz_e-8yj7MIR0lgwCaYzqA_qrlCC1m8';
   var RV_CACHE = 'fadhil_portfolio_reviews_cache_v1';
+  var sbClient = null;
+
+  function getClient() {
+    if (sbClient) return sbClient;
+    if (window.supabase && typeof window.supabase.createClient === 'function') {
+      sbClient = window.supabase.createClient(SB_BASE, RV_KEY, {
+        auth: {
+          flowType: 'pkce',
+          detectSessionInUrl: true,
+          persistSession: true,
+          autoRefreshToken: true
+        }
+      });
+    }
+    return sbClient;
+  }
+
+  function getSession() {
+    var client = getClient();
+    if (!client) return Promise.resolve(null);
+    return client.auth.getSession().then(function (res) {
+      if (res && res.error) throw res.error;
+      return (res && res.data && res.data.session) ? res.data.session : null;
+    });
+  }
+
+  function getUserProfile(session) {
+    if (!session || !session.user) return null;
+    var u = session.user;
+    var meta = u.user_metadata || {};
+    var appMeta = u.app_metadata || {};
+    var rawProvider = appMeta.provider || (Array.isArray(u.identities) && u.identities[0] ? u.identities[0].provider : '');
+    var provider = String(rawProvider || '').toLowerCase();
+    var displayName = meta.full_name || meta.name || meta.user_name || meta.preferred_username || (u.email ? u.email.split('@')[0] : 'Pengguna');
+    var avatarUrl = meta.avatar_url || meta.picture || '';
+    var handle = u.email || (meta.user_name ? '@' + meta.user_name : '') || 'Akun Terverifikasi';
+    return {
+      id: u.id,
+      name: String(displayName),
+      handle: String(handle),
+      avatarUrl: String(avatarUrl),
+      provider: provider
+    };
+  }
+
+  function signInWithProvider(provider) {
+    var client = getClient();
+    if (!client) {
+      return Promise.reject(new Error('Library autentikasi Supabase belum termuat.'));
+    }
+    if (window.location.protocol === 'file:') {
+      return Promise.reject(new Error('Login Google/GitHub tidak bisa berjalan di mode file://. Jalankan melalui http://localhost atau domain website.'));
+    }
+    var redirectTo = window.location.origin + window.location.pathname + '#reviews';
+    return client.auth.signInWithOAuth({
+      provider: provider,
+      options: { redirectTo: redirectTo }
+    }).then(function (res) {
+      if (res && res.error) throw res.error;
+      return res;
+    });
+  }
+
+  function signOut() {
+    var client = getClient();
+    if (!client) return Promise.resolve();
+    return client.auth.signOut().then(function (res) {
+      if (res && res.error) throw res.error;
+    });
+  }
+
+  function onAuthChange(cb) {
+    var client = getClient();
+    if (!client || typeof cb !== 'function') return null;
+    var sub = client.auth.onAuthStateChange(function (event, session) {
+      cb(event, session || null);
+    });
+    return sub && sub.data && sub.data.subscription ? sub.data.subscription : null;
+  }
 
   function loadRvCache() {
     try {
@@ -521,6 +601,13 @@
   function rvStars(n) {
     var val = Math.max(1, Math.min(5, Number(n) || 5));
     return '★★★★★'.slice(0, val) + '☆☆☆☆☆'.slice(0, 5 - val);
+  }
+
+  function rvProviderLabel(provider) {
+    var p = String(provider || '').toLowerCase();
+    if (p === 'google') return 'Verified · Google';
+    if (p === 'github') return 'Verified · GitHub';
+    return 'Global Verified';
   }
 
   function computeSummary(list) {
@@ -567,7 +654,7 @@
       var ep = document.createElement('p');
       ep.textContent = list.length
         ? 'Pilih kategori lain atau tulis tanggapan baru.'
-        : 'Jadilah yang pertama mengisi tanggapan kerja sama / jasa coding, dan ulasan Anda akan langsung tampil di sini.';
+        : 'Jadilah yang pertama login dan mengisi tanggapan kerja sama / jasa coding di sini.';
       empty.appendChild(eb);
       empty.appendChild(ep);
       feedEl.appendChild(empty);
@@ -584,7 +671,18 @@
 
       var av = document.createElement('div');
       av.className = 'rv-avatar';
-      av.textContent = rvInitials(item.name);
+      if (item.avatar_url && /^https?:\/\//i.test(item.avatar_url)) {
+        var avImg = document.createElement('img');
+        avImg.src = item.avatar_url;
+        avImg.alt = item.name || 'Avatar';
+        avImg.referrerPolicy = 'no-referrer';
+        avImg.onerror = function () {
+          av.textContent = rvInitials(item.name);
+        };
+        av.appendChild(avImg);
+      } else {
+        av.textContent = rvInitials(item.name);
+      }
 
       var author = document.createElement('div');
       author.className = 'rv-author';
@@ -620,7 +718,7 @@
       dLeft.textContent = rvFormatDate(item.created_at || item.createdAt);
       var dRight = document.createElement('span');
       dRight.className = 'rv-live-tag';
-      dRight.textContent = 'Global Verified';
+      dRight.textContent = rvProviderLabel(item.auth_provider);
       foot.appendChild(dLeft);
       foot.appendChild(dRight);
 
@@ -634,9 +732,19 @@
 
   function fetchGlobalReviews(limit) {
     var maxRows = limit || 50;
-    return fetch(RV_URL + '?select=id,name,role,category,rating,message,created_at&order=created_at.desc&limit=' + maxRows, {
-      method: 'GET',
-      headers: { 'apikey': RV_KEY }
+    var fullSelect = 'id,name,role,category,rating,message,created_at,avatar_url,auth_provider';
+    var baseSelect = 'id,name,role,category,rating,message,created_at';
+
+    function runFetch(cols) {
+      return fetch(RV_URL + '?select=' + cols + '&order=created_at.desc&limit=' + maxRows, {
+        method: 'GET',
+        headers: { 'apikey': RV_KEY }
+      });
+    }
+
+    return runFetch(fullSelect).then(function (res) {
+      if (res.status === 400) return runFetch(baseSelect);
+      return res;
     }).then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
@@ -650,21 +758,54 @@
   }
 
   function postGlobalReview(payload) {
-    return fetch(RV_URL, {
-      method: 'POST',
-      headers: {
-        'apikey': RV_KEY,
-        'Content-Type': 'application/json',
-        'Prefer': 'return=representation'
-      },
-      body: JSON.stringify(payload)
-    }).then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json();
+    return getSession().then(function (session) {
+      if (!session || !session.access_token) {
+        throw new Error('AUTH_REQUIRED');
+      }
+      var profile = getUserProfile(session) || {};
+      var baseBody = {
+        name: payload.name,
+        role: payload.role,
+        category: payload.category,
+        rating: payload.rating,
+        message: payload.message
+      };
+      var fullBody = Object.assign({}, baseBody, {
+        user_id: profile.id || null,
+        avatar_url: profile.avatarUrl || '',
+        auth_provider: profile.provider || ''
+      });
+
+      function sendPost(bodyObj) {
+        return fetch(RV_URL, {
+          method: 'POST',
+          headers: {
+            'apikey': RV_KEY,
+            'Authorization': 'Bearer ' + session.access_token,
+            'Content-Type': 'application/json',
+            'Prefer': 'return=representation'
+          },
+          body: JSON.stringify(bodyObj)
+        });
+      }
+
+      return sendPost(fullBody).then(function (res) {
+        if (res.status === 400) return sendPost(baseBody);
+        return res;
+      }).then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      });
     });
   }
 
   window.FXReviews = {
+    getClient: getClient,
+    getSession: getSession,
+    getUserProfile: getUserProfile,
+    signInWithProvider: signInWithProvider,
+    signOut: signOut,
+    onAuthChange: onAuthChange,
     loadCache: loadRvCache,
     saveCache: saveRvCache,
     computeSummary: computeSummary,
