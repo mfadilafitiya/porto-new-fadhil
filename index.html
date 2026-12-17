@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>M. Fadhil Aditya – Fullstack Developer</title>
 <meta name="description" content="Portfolio M. Fadhil Aditya: Fullstack Developer berfokus pada Modern Frontend (React, Modern JS, Tailwind), Backend Architecture (Node.js, Laravel), RESTful API, Database, dan Cloud Deployment.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://porto-fadhill.vercel.app/">
+<meta property="og:url" content="https://porto-fadhill.vercel.app/">
 <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
 <link rel="apple-touch-icon" href="assets/images/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -875,16 +878,16 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
 <header>
   <div class="wrap">
     <div class="nav">
-      <a href="index.html#home" class="brand" aria-label="M. Fadhil Aditya – Home" title="M. Fadhil Aditya">
+      <a href="/" class="brand" data-fx-home="1" aria-label="M. Fadhil Aditya – Home" title="M. Fadhil Aditya">
         <img src="assets/images/logo.jpg" alt="FX Logo" class="brand-logo" decoding="async">
       </a>
       <span class="nav-sep" aria-hidden="true"></span>
       <nav aria-label="Navigasi utama">
         <ul>
-          <li><a href="index.html" class="fx-nav-start" data-fx-start="1">▶ Start</a></li>
-          <li><a href="index.html#home" aria-current="page">Home</a></li>
-          <li><a href="portfolio.html">Portfolio</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="/" class="fx-nav-start" data-fx-start="1">▶ Start</a></li>
+          <li><a href="/" data-fx-home="1" aria-current="page">Home</a></li>
+          <li><a href="/portfolio">Portfolio</a></li>
+          <li><a href="/contact">Contact</a></li>
         </ul>
       </nav>
     </div>
@@ -904,11 +907,11 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
         <li>React.js</li><li>Node.js</li><li>Laravel</li><li>Tailwind CSS</li><li>Docker</li><li>MySQL & MongoDB</li>
       </ul>
       <div class="btns rise">
-        <a href="portfolio.html" class="btn primary">
+        <a href="/portfolio" class="btn primary">
           <span>Lihat proyek</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
         </a>
-        <a href="contact.html" class="btn ghost">Hubungi saya</a>
+        <a href="/contact" class="btn ghost">Hubungi saya</a>
       </div>
     </div>
 
@@ -1017,7 +1020,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
             <span>Unduh CV</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
           </a>
-          <a href="portfolio.html" class="btn ghost">Lihat semua proyek</a>
+          <a href="/portfolio" class="btn ghost">Lihat semua proyek</a>
         </div>
       </div>
       <div class="stats reveal">
@@ -1044,7 +1047,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
               <span>Rating Global</span>
             </div>
           </div>
-          <a href="contact.html#reviews" class="btn primary">
+          <a href="/contact#reviews" class="btn primary">
             <span>+ Tulis Tanggapan</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
@@ -1635,7 +1638,18 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-
     });
   }
 
-  var skipIntro = (window.location.hash === '#home') || reduce;
+  var hasSkipFlag = false;
+  var isHomeHash = window.location.hash === '#home';
+  try {
+    hasSkipFlag = !!sessionStorage.getItem('fxSkipIntro');
+    sessionStorage.removeItem('fxSkipIntro');
+  } catch(e){}
+
+  if(window.location.protocol !== 'file:' && (window.location.pathname === '/index.html' || isHomeHash)){
+    try { history.replaceState(null, '', '/'); } catch(e){}
+  }
+
+  var skipIntro = isHomeHash || hasSkipFlag || reduce;
   if(skipIntro){
     intro.style.display = 'none';
     var w0 = document.getElementById('in-wipe'); if(w0) w0.style.display = 'none';

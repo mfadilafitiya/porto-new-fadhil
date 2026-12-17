@@ -334,9 +334,9 @@
     }
   }
 
-  function getRouteMeta(href) {
+  function getRouteMeta(href, isStart) {
     if (!href) return null;
-    if (href.indexOf('portfolio.html') !== -1) {
+    if (href.indexOf('portfolio') !== -1) {
       return {
         title: 'PORTFOLIO // ARCHIVE',
         label: 'PROYEK · SERTIFIKAT · TECH STACK',
@@ -345,7 +345,7 @@
         image: 'assets/images/profil.jpeg'
       };
     }
-    if (href.indexOf('contact.html') !== -1) {
+    if (href.indexOf('contact') !== -1) {
       return {
         title: 'CONTACT // CONNECT',
         label: 'KOLABORASI & PENAWARAN PROYEK',
@@ -354,16 +354,8 @@
         image: 'assets/images/logo.jpg'
       };
     }
-    if (href.indexOf('index.html#home') !== -1) {
-      return {
-        title: 'HOME // OVERVIEW',
-        label: 'M. FADHIL ADITYA · FULLSTACK',
-        badge: 'HOME READY',
-        subline: 'KEMBALI KE HALAMAN HOME...',
-        image: 'assets/images/start.jpeg'
-      };
-    }
-    if (href === 'index.html' || href.indexOf('index.html?') !== -1) {
+    var isHomeTarget = href === '/' || href.indexOf('/#home') === 0 || href.indexOf('index.html') !== -1;
+    if (isHomeTarget && isStart) {
       return {
         title: 'SYSTEM // START',
         label: 'LAYAR PEMBUKA INTERAKTIF',
@@ -372,7 +364,25 @@
         image: 'assets/images/start.jpeg'
       };
     }
+    if (isHomeTarget) {
+      return {
+        title: 'HOME // OVERVIEW',
+        label: 'M. FADHIL ADITYA · FULLSTACK',
+        badge: 'HOME READY',
+        subline: 'KEMBALI KE HALAMAN HOME...',
+        image: 'assets/images/start.jpeg'
+      };
+    }
     return null;
+  }
+
+  function resolveNavUrl(href) {
+    if (!href) return href;
+    if (window.location.protocol !== 'file:') return href;
+    if (href === '/' || href.indexOf('/#') === 0) return 'index.html' + href.slice(1);
+    if (href.indexOf('/portfolio') === 0) return 'portfolio.html' + href.slice('/portfolio'.length);
+    if (href.indexOf('/contact') === 0) return 'contact.html' + href.slice('/contact'.length);
+    return href;
   }
 
   function ensureStartNavButton() {
@@ -380,7 +390,7 @@
     if (!navUl || navUl.querySelector('[data-fx-start]')) return;
     var li = document.createElement('li');
     var a = document.createElement('a');
-    a.href = 'index.html';
+    a.href = '/';
     a.className = 'fx-nav-start';
     a.setAttribute('data-fx-start', '1');
     a.textContent = '▶ Start';
@@ -422,9 +432,10 @@
       var startBtn = e.target.closest('[data-fx-start]');
       if (startBtn) {
         e.preventDefault();
+        try { sessionStorage.removeItem('fxSkipIntro'); } catch (err) {}
         burstFromEl(startBtn, e, 12);
         pulseElement(startBtn);
-        playNavOut(getRouteMeta('index.html'), 'index.html');
+        playNavOut(getRouteMeta('/', true), resolveNavUrl('/'));
         return;
       }
 
@@ -437,10 +448,11 @@
           pulseElement(link);
           return;
         }
-        var meta = getRouteMeta(href);
+        var isHomeLink = link.hasAttribute('data-fx-home') || href === '/' || href === 'index.html#home';
+        var meta = getRouteMeta(href, false);
         if (meta) {
           var onIndex = !!document.getElementById('home');
-          if (onIndex && href === 'index.html#home') {
+          if (onIndex && isHomeLink) {
             e.preventDefault();
             burstFromEl(link, e, 10);
             pulseElement(link);
@@ -448,10 +460,13 @@
             if (homeEl) homeEl.scrollIntoView({ behavior: 'smooth' });
             return;
           }
+          if (isHomeLink) {
+            try { sessionStorage.setItem('fxSkipIntro', '1'); } catch (err) {}
+          }
           e.preventDefault();
           burstFromEl(link, e, 12);
           pulseElement(link);
-          playNavOut(meta, href);
+          playNavOut(meta, resolveNavUrl(href));
           return;
         }
       }
